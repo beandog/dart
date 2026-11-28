@@ -91,7 +91,8 @@
 		$cmd = "find /media -mindepth 2 -maxdepth 2 -type f -name '*.m??' -mtime -1";
 
 		$str = shell_exec($cmd);
-		$str = trim($str);
+		if(!is_null($str))
+			$str = trim($str);
 
 		$arr = explode("\n", $str);
 
