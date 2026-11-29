@@ -320,9 +320,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 			else
 				$ffmpeg->add_argument('map', "i:$audio_streamid");
 
-			$ffmpeg->add_argument('c:a', 'libfdk_aac');
-			$ffmpeg->add_argument('vbr', '5');
-
 			// HD Blu-rays, first PGS is 0x1200
 			// UHD Blu-rays, first PGS is 0x12a0 (usually, 4KSAN has 1200)
 			/*
@@ -332,7 +329,7 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 				$ffmpeg->add_subtitle_stream('0x12a0?');
 			}
 			*/
-			$ffmpeg->add_option('-sn');
+			$ffmpeg->add_option('sn');
 
 			$ffmpeg->add_argument('metadata:s', 'language=eng');
 
