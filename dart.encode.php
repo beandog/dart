@@ -316,7 +316,7 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 
 			$audio_streamid = $tracks_model->get_first_english_streamid('bluray');
 			if($uhd)
-				$ffmpeg->add_audio_stream('a:0');
+				$ffmpeg->add_argument('map', 'a:0');
 			else
 				$ffmpeg->add_argument('map', "i:$audio_streamid");
 
