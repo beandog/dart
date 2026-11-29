@@ -423,8 +423,11 @@ foreach($filenames as $filename) {
 				$ffmpeg->add_argument('acodec', 'libfdk_aac');
 				$ffmpeg->add_argument('vbr', '5');
 			}
+			/*
 			if(!is_null($arr_info['scodec']))
 				$ffmpeg->add_argument('scodec', 'copy');
+			*/
+			$ffmpeg->add_option('sn');
 			$ffmpeg->add_argument('map_metadata', '0');
 			$ffmpeg->add_argument('movflags', '+faststart');
 			$ffmpeg->add_option('n');
