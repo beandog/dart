@@ -169,7 +169,6 @@
 
 		protected function dvd_info_string($arr, $key) {
 
-
 			if(!array_key_exists($key, $arr))
 				return "";
 			else
