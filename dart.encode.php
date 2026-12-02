@@ -46,9 +46,9 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 	if($opt_ffmpeg && !$opt_pipe)
 		$use_pipe = false;
 
-	if($os == 'wsl' && $device_type == 'wsl') {
-		echo "* Forcing to use pipe on WSL + DVD drive\n";
-		$use_pipe = true;
+	if($os == 'wsl' && $device_type == 'wsl' && $use_pipe && $dvd_encoder != 'handbrake') {
+		echo "* Forcing to disable pipe on WSL + DVD drive\n";
+		$use_pipe = false;
 	}
 
 	$dvd_episodes = $dvds_model->get_episodes();
