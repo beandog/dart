@@ -84,7 +84,13 @@
 
 		public function get_executable_string() {
 
-			$cmd[] = 'dvd_copy';
+			$os = os();
+
+			$binary = 'dvd_copy';
+			if($os == 'wsl')
+				$binary = 'dvd_copy.exe';
+
+			$cmd[] = $binary;
 			$arg_input = escapeshellarg($this->input_filename);
 			$cmd[] = $arg_input;
 
