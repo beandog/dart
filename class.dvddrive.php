@@ -49,12 +49,14 @@
 
 			$os = os();
 
-			if($os == 'tux')
+			if($os == 'tux') {
 				return $this->load_tux_drive();
-			elseif($os == 'wsl' || $os == 'windows')
-				return $this->load_wsl_drive();
-			else
+			} elseif($os == 'wsl') {
+				// return $this->load_wsl_drive();
+				return true;
+			} else {
 				return false;
+			}
 
 		}
 
