@@ -1,5 +1,5 @@
 if($args.Count -eq 0) {
-	$drive = "E:"
+	$drive = "D:"
 } else {
 	$drive = $args[0]
 }
