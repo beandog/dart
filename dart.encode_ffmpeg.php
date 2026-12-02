@@ -119,13 +119,44 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	$ffmpeg->add_argument('map', 'v');
 
 	/** Audio **/
-	$audio_streamid = $tracks_model->get_first_english_streamid();
-	if(!$audio_streamid)
-		$audio_streamid = '0x80';
-	$ffmpeg->add_argument('map', "i:$audio_streamid?");
 
-	$ffmpeg->add_argument('c:a', 'libfdk_aac');
-	$ffmpeg->add_argument('vbr', '5');
+	$arr_audio_channel_bitrates_map = array(
+		1 => '160k',
+		2 => '320k',
+		3 => '384k',
+		4 => '512k',
+		5 => '640k',
+		6 => '640k',
+		7 => '768k',
+		8 => '768k',
+	);
+
+	$audio_stream_id = '';
+	$arr_audio_streams = $tracks_model->get_audio_streams();
+
+	// Go ahead and set to first one by default
+	$audio_channels = $arr_audio_streams[0]['channels'];
+
+	// Find the first English track, default later to the first track if not found
+	if(count($arr_audio_streams) > 1) {
+
+		foreach($arr_audio_streams as $arr_audio_track) {
+
+			if($arr_audio_track['langcode'] == 'en') {
+				$audio_channels = $arr_audio_track['channels'];
+				break;
+			}
+
+		}
+
+	}
+	if(!$audio_stream_id)
+		$audio_stream_id = '0x80';
+	$audio_bitrate = $arr_audio_channel_bitrates_map[$audio_channels];
+	$ffmpeg->add_argument('map', "i:$audio_stream_id?");
+
+	$ffmpeg->add_argument('c:a', 'aac');
+	$ffmpeg->add_argument('b:a', $audio_bitrate);
 
 	/** Subtitles **/
 	if($encode_subtitles) {
