@@ -178,6 +178,9 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 			echo "* Source: $arg_device\n";
 			echo "* Target: $arg_filename\n";
 
+			if($debug)
+				echo "* Executing: $dvd_copy_command\n";
+
 			passthru($dvd_copy_command);
 
 			continue;
