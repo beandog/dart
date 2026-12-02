@@ -118,8 +118,11 @@
 			$os = os();
 
 			$binary = 'dvd_info';
-			if($os == 'wsl')
-				$binary = 'dvd_info.exe';
+			if($os == 'wsl') {
+				$device_type = get_device_type($this->device);
+				if($device_type == 'wsl')
+					$binary = 'dvd_info.exe';
+			}
 
 			$cmd = "$binary --json $arg_device";
 			if(!$this->debug)

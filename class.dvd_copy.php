@@ -87,8 +87,11 @@
 			$os = os();
 
 			$binary = 'dvd_copy';
-			if($os == 'wsl')
-				$binary = 'dvd_copy.exe';
+			if($os == 'wsl') {
+				$device_type = get_device_type($this->input_filename);
+				if($device_type == 'wsl')
+					$binary = 'dvd_copy.exe';
+			}
 
 			$cmd[] = $binary;
 			$arg_input = escapeshellarg($this->input_filename);
