@@ -89,9 +89,6 @@
 			if(str_contains(realpath($this->device), '/mnt/wsl'))
 				$this->is_wsl_mount = true;
 
-			if($device_type != 'windows' && !file_exists($this->device))
-				return null;
-
 			// Run dvd_info first and return if it passes or not
 			$bool = $this->dvd_info();
 
@@ -120,7 +117,11 @@
 
 			$os = os();
 
-			$cmd = "dvd_info --json $arg_device";
+			$binary = 'dvd_info';
+			if($os == 'wsl')
+				$binary = 'dvd_info.exe';
+
+			$cmd = "$binary --json $arg_device";
 			if(!$this->debug)
 				$cmd .= " 2> /dev/null";
 
@@ -146,7 +147,7 @@
 				return false;
 			}
 
-			if(($os == 'wsl' || $os == 'windows') && !$this->is_iso && !$this->is_wsl_mount) {
+			if(($os == 'wsl') && !$this->is_iso && !$this->is_wsl_mount) {
 				$output= array();
 				// Get-Volume uses 'D' not 'D:'
 				$drive_letter = $this->device[0];
