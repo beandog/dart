@@ -28,6 +28,7 @@
 		public $input_filename = '';
 		public $output_filename = '';
 		public $dvd_track = 0;
+		public $use_exe = false;
 
 		// Chapters
 		public $start_chapter = 0;
@@ -86,6 +87,10 @@
 
 		public function use_pipe($bool = true) {
 			$this->use_pipe = boolval($bool);
+		}
+
+		public function use_exe($bool = true) {
+			$this->use_exe = boolval($bool);
 		}
 
 		public function remux_video($bool = true) {
@@ -276,6 +281,10 @@
 
 			$encoder = $this->encoder;
 
+			$binary = $encoder;
+			if($this->use_exe)
+				$binary .= '.exe';
+
 			$ffmpeg = false;
 			$ffplay = false;
 
@@ -284,11 +293,11 @@
 
 			if($encoder == 'ffmpeg') {
 				$ffmpeg = true;
-				$cmd[] = 'ffmpeg';
+				$cmd[] = $binary;
 				$cmd[] = '-hide_banner';
 			} elseif($encoder == 'ffplay') {
 				$ffplay = true;
-				$cmd[] = 'ffplay';
+				$cmd[] = $binary;
 			}
 
 			if($this->debug) {
