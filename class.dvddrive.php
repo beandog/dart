@@ -91,6 +91,9 @@
 		 */
 		function load_wsl_drive() {
 
+			return true;
+
+			/*
 			global $ps1_dirname;
 
 			$arg_device = escapeshellarg($this->device);
@@ -144,6 +147,8 @@
 			}
 
 			return false;
+
+			*/
 
 		}
 
@@ -214,7 +219,10 @@
 
 			}
 
-			if($os == 'wsl' || $os == 'windows') {
+			if($os == 'wsl') {
+
+				echo "WSL not supported, assuming it is okay\n";
+					return 0;
 
 				$ps1_filename = $ps1_dirname."dvd_drive_status.ps1";
 				if($os == 'wsl')
@@ -294,6 +302,9 @@
 
 		function eject_wsl_drive() {
 
+			echo "* Ejecting not supported on WSL\n";
+
+			/*
 			$arg_device = escapeshellarg($this->device);
 
 			$cmd = "powershell.exe -Command \"(New-Object -comObject Shell.Application).Namespace(17).ParseName($arg_device).InvokeVerb('Eject')\"";
@@ -302,6 +313,7 @@
 				echo "* Executing $cmd\n";
 
 			shell_exec($cmd);
+			*/
 
 			return true;
 
@@ -344,8 +356,12 @@
 
 			}
 
-			if($os == 'wsl' || $os == 'windows') {
+			if($os == 'wsl') {
 
+				echo "* Closing tray not supported on WSL\n";
+				return true;
+
+				/*
 				$arg_device = escapeshellarg($this->device);
 
 				$powershell_script_file = $powershell_scripts_dir."dvd_eject.ps1";
@@ -357,6 +373,7 @@
 				exec($cmd, $output, $retval);
 
 				return true;
+				*/
 
 			}
 
