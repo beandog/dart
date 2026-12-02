@@ -15,8 +15,8 @@
 
 		$os = os();
 
-		if(($os == 'wsl' || $os == 'windows') && $device[1] == ':')
-			return 'windows';
+		if(($os == 'wsl') && $device[1] == ':')
+			return 'wsl';
 
 		if(dirname(realpath($device)) == '/dev')
 			return 'device';
@@ -33,12 +33,17 @@
 
 	function get_disc_type($device, $debug = false) {
 
+		$os = os();
+
+		if($os == 'wsl')
+			return 'dvd';
+
 		$device_type = get_device_type($device);
 
 		if(!$device_type)
 			return '';
 
-		if($device_type == 'windows') {
+		if($device_type == 'wsl') {
 
 			$device = $device[0];
 

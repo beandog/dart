@@ -7,8 +7,8 @@
 	// Defaults
 	if($os == 'tux')
 		$all_devices = array('/dev/sr0');
-	elseif($os == 'wsl' || $os == 'windows') {
-		$all_devices = array('/mnt/d');
+	elseif($os == 'wsl') {
+		$all_devices = array('D:\\');
 		$debug = true;
 	}
 	$export_dir = getenv('HOME').'/dvds/';
@@ -337,7 +337,7 @@
 		}
 
 		// Verify file exists
-		if($device_type != 'windows' && !file_exists($device)) {
+		if($device_type != 'wsl' && !file_exists($device)) {
 			echo "* Couldn't find $device\n";
 			goto next_device;
 		}
