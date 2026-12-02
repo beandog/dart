@@ -112,7 +112,11 @@
 
 				if($disc_type == 'dvd') {
 
-					$dvd_backup_command = "dvd_backup $arg_device -n $arg_target_rip";
+					$binary = 'dvd_backup';
+					if($os == 'wsl')
+						$binary = 'dvd_backup.exe';
+
+					$dvd_backup_command = "$binary $arg_device -n $arg_target_rip";
 
 					if($debug)
 						$dvd_backup_command .= " -v";

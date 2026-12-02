@@ -323,7 +323,7 @@
 			$device_is_hardware = true;
 		} elseif($device_type == 'iso') {
 			$device_is_iso = true;
-		} elseif($device_type == 'windows') {
+		} elseif($device_type == 'wsl') {
 			$device_is_hardware = true;
 		}
 
