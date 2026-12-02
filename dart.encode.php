@@ -46,6 +46,11 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 	if($opt_ffmpeg && !$opt_pipe)
 		$use_pipe = false;
 
+	if($os == 'wsl' && $device_type == 'wsl') {
+		echo "* Forcing to use pipe on WSL + DVD drive\n";
+		$use_pipe = true;
+	}
+
 	$dvd_episodes = $dvds_model->get_episodes();
 
 	// On QA run, only encode the first one

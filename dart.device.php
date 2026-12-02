@@ -4,8 +4,6 @@
 
 		if(str_contains(php_uname('r'), 'WSL2'))
 			return 'wsl';
-		if(str_contains(php_uname('s'), 'Windows NT'))
-			return 'windows';
 
 		return 'tux';
 
@@ -136,7 +134,7 @@
 		$device_type = get_device_type($device);
 
 		// FIXME Windows
-		if($device_type == 'windows')
+		if($device_type == 'wsl')
 			return 0;
 
 		if(!$device_type)
