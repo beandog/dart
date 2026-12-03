@@ -131,6 +131,12 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
+	$parser->addOption('opt_nsix', array(
+		'long_name' => '--nsix',
+		'description' => 'Helper shortcut for \'--iso-filename\'',
+		'action' => 'StoreTrue',
+		'default' => false,
+	));
 	$parser->addOption('opt_geniso', array(
 		'long_name' => '--geniso',
 		'description' => 'Create ISO from directory',

@@ -189,6 +189,9 @@
 
 	}
 
+	if($opt_nsix)
+		$opt_iso_filename = true;
+
 	if($opt_iso_filename || $opt_rename_iso) {
 
 		$dvds_model = new Dvds_Model;
