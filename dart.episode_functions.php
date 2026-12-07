@@ -94,8 +94,10 @@
 			'height' => $json['streams'][0]['height'],
 			'aspect_ratio' => $json['streams'][0]['display_aspect_ratio'],
 			'pix_fmt' => $json['streams'][0]['pix_fmt'],
+			/*
 			'color_range' => $json['streams'][0]['color_range'],
 			'color_space' => $json['streams'][0]['color_space'],
+			*/
 			'fps' => $fps,
 			'acodec' => $json['streams'][1]['codec_name'],
 			'audio_channels' => $json['streams'][1]['channels'],
