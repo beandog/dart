@@ -101,7 +101,7 @@
 			'fps' => $fps,
 			'acodec' => $json['streams'][1]['codec_name'],
 			'audio_channels' => $json['streams'][1]['channels'],
-			'audio_lang' => $json['streams'][1]['tags']['language'],
+			// 'audio_lang' => $json['streams'][1]['tags']['language'],
 		);
 
 		return $media_info;
