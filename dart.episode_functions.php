@@ -37,3 +37,72 @@
 
 	}
 
+	function media_info($filename) {
+
+		$arg_filename = escapeshellarg($filename);
+
+		$cmd_json = "ffprobe -hide_banner -loglevel quiet -print_format json -show_format -show_streams $arg_filename 2> /dev/null";
+
+		$arr = array();
+		exec($cmd_json, $arr, $retval);
+
+		if($retval != 0)
+			return array();
+
+		$str = implode("\n", $arr);
+
+		$json = json_decode($str, true);
+
+		if(!count($json))
+			return array();
+
+		$container = pathinfo($filename, PATHINFO_EXTENSION);
+
+		$arr = explode('/', $json['streams'][0]['r_frame_rate']);
+		$fps = floatval(bcdiv($arr[0], $arr[1], 2));
+		$filesize = filesize($filename);
+		$filesize_mbs = ceil($filesize / 1048576);
+		$file_mtime = filemtime($filename);
+		$file_mdate = date('Y-m-d', $file_mtime);
+
+		$duration = intval($json['format']['duration']);
+		$hours = floor($duration / 3600);
+		$minutes = floor($duration / 60);
+		$seconds = floor($duration % 60);
+		$d_hours = str_pad($hours, 2, 0, STR_PAD_LEFT);
+		$d_minutes = str_pad($minutes, 2, 0, STR_PAD_LEFT);
+		$d_seconds = str_pad($seconds, 2, 0, STR_PAD_LEFT);
+		$length = "$d_hours:$d_minutes:$d_seconds";
+
+		if($json['streams'][0]['width'] >= 1920)
+			$bluray = true;
+		else
+			$bluray = false;
+
+		$media_info = array(
+			'filename' => $filename,
+			'filesize' => $filesize,
+			'filesize_mbs' => $filesize_mbs,
+			'file_mtime' => $file_mtime,
+			'file_mdate' => $file_mdate,
+			'container' => $container,
+			'duration' => $duration,
+			'length' => $length,
+			'bluray' => $bluray,
+			'vcodec' => $json['streams'][0]['codec_name'],
+			'width' => $json['streams'][0]['width'],
+			'height' => $json['streams'][0]['height'],
+			'aspect_ratio' => $json['streams'][0]['display_aspect_ratio'],
+			'pix_fmt' => $json['streams'][0]['pix_fmt'],
+			'color_range' => $json['streams'][0]['color_range'],
+			'color_space' => $json['streams'][0]['color_space'],
+			'fps' => $fps,
+			'acodec' => $json['streams'][1]['codec_name'],
+			'audio_channels' => $json['streams'][1]['channels'],
+			'audio_lang' => $json['streams'][1]['tags']['language'],
+		);
+
+		return $media_info;
+
+	}
+
