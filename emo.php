@@ -3,6 +3,7 @@
 
 	require_once 'config.local.php';
 	require_once 'class.ffmpeg.php';
+	require_once 'dart.episode_functions.php';
 
 	$hostname = php_uname('n');
 
@@ -299,129 +300,11 @@ foreach($filenames as $filename) {
 	// Get JSON
 	if($opt_json || $opt_info || $opt_import || $opt_reencode) {
 
-		$vcodec = '';
-		$crf = '';
-		$preset = '';
-		$bluray = false;
+		$media_info = media_info($filename);
 
-		$cmd_json = "mediainfo --Output=JSON $arg_episode_filename";
-
-		if($debug)
-			echo "* Executing: $cmd_json\n";
-
-		$str_json = trim(shell_exec($cmd_json));
-
-		$json = json_decode($str_json, true);
-
-		if(!array_key_exists('Duration', $json['media']['track'][0])) {
-			echo "# $basename - no duration, probably encoding\n";
+		if(empty($media_info)) {
+			echo "# $basename - no media info, probably encoding\n";
 			continue;
-		}
-
-		$arr_info = array();
-
-		$arr_info['duration'] = null;
-		$arr_info['application'] = null;
-		$arr_info['library'] = null;
-		$arr_info['encode_settings'] = null;
-		$arr_info['encoded_date'] = null;
-		$arr_info['episode_mbs'] = null;
-		$arr_info['vcodec'] = null;
-		$arr_info['acodec'] = null;
-		$arr_info['scodec'] = null;
-		$arr_info['width'] = null;
-		$arr_info['height'] = null;
-
-		if($json['media']['track'][1]['Width'] == 1920 && $json['media']['track'][1]['Height'] == 1080)
-			$bluray = true;
-
-		$arr_info['episode_mbs'] = (filesize($realpath) / 1048576);
-		if(array_key_exists('Duration', $json['media']['track'][0]))
-			$arr_info['duration'] = $json['media']['track'][0]['Duration'];
-		if(array_key_exists('Encoded_Date', $json['media']['track'][0]))
-			$arr_info['encoded_date'] = $json['media']['track'][0]['Encoded_Date'];
-		elseif(array_key_exists('File_Modified_Date_Local', $json['media']['track'][0]))
-			$arr_info['encoded_date'] = $json['media']['track'][0]['File_Modified_Date_Local'];
-		if(array_key_exists('Encoded_Application', $json['media']['track'][0]))
-			$arr_info['application'] = $json['media']['track'][0]['Encoded_Application'];
-		if(array_key_exists('Encoded_Library', $json['media']['track'][0]))
-			$arr_info['library'] = $json['media']['track'][0]['Encoded_Library'];
-		if(array_key_exists('Encoded_Library_Settings', $json['media']['track'][0]))
-			$arr_info['encode_settings'] = $json['media']['track'][0]['Encoded_Library_Settings'];
-		if(array_key_exists('Encoded_Library_Settings', $json['media']['track'][1]))
-			$arr_info['encode_settings'] = $json['media']['track'][1]['Encoded_Library_Settings'];
-		if(array_key_exists('Format', $json['media']['track'][1]))
-			$arr_info['vcodec'] = strtolower($json['media']['track'][1]['Format']);
-		if($arr_info['vcodec'] == 'mpeg video')
-			$arr_info['vcodec'] = 'mpeg2';
-		if($json['media']['track'][2]['CodecID'] == 'A_AC3')
-			$arr_info['acodec'] = 'ac3';
-		elseif($json['media']['track'][2]['CodecID'] == 'A_AAC-2')
-			$arr_info['acodec'] = 'aac';
-		elseif($json['media']['track'][2]['CodecID'] == 'A_MPEG/L3')
-			$arr_info['acodec'] = 'mp3';
-		elseif($json['media']['track'][2]['CodecID'] == 'A_DTS' && $json['media']['track'][2]['Format_Commercial_IfAny'] == 'DTS-HD Master Audio')
-			$arr_info['acodec'] = 'dts-hd';
-		elseif($json['media']['track'][2]['Format'] == 'AAC')
-			$arr_info['acodec'] = 'aac';
-		else
-			$arr_info['acodec'] = null;
-		$arr_info['audio_channels'] = $json['media']['track'][2]['Channels'];
-		foreach($json['media']['track'] as $arr) {
-			if($arr['@type'] == 'Text')
-				$arr_info['scodec'] = 'cc';
-			if($arr['@type'] == 'Text' && $arr['Format'] == 'VobSub')
-				$arr_info['scodec'] = 'vobsub';
-			if($arr['@type'] == 'Text' && $arr['Format'] == 'PGS')
-				$arr_info['scodec'] = 'pgs';
-		}
-
-		// Get more data if encoded with libx264
-		if(strstr($str_json, 'rc=crf')) {
-
-			$vcodec = 'x264';
-
-			$x264_preset = 'medium';
-
-			$arr_x264_info = array();
-
-			// I only care about a few variables, so I can determine if its preset is medium or better
-			$arr_preset_options = array('b_adapt', 'bframes', 'crf', 'direct', 'me', 'me_range', 'rc_lookahead', 'ref', 'subme', 'trellis');
-
-			$arr_info['x264_version'] = $json['media']['track'][1]['Encoded_Library_Version'];
-
-			$arr_x264_settings = explode('/', $arr_info['encode_settings']);
-
-			sort($arr_x264_settings);
-
-			foreach($arr_x264_settings as $value) {
-
-				$arr = explode('=', $value);
-
-				$option = trim($arr[0]);
-
-				if(in_array($option, $arr_preset_options)) {
-					$setting = trim($arr[1]);
-					$arr_x264_info[$option] = $setting;
-				}
-
-			}
-
-			$arr_x264_info['crf'] = abs($arr_x264_info['crf']);
-
-			$json['media']['track'][1]['x264_settings'] = $arr_x264_info;
-
-			extract($arr_x264_info);
-
-			if($rc_lookahead >= '50' && $ref >= 5 && $subme >= 8 && $trellis >= 2)
-				$x264_preset = 'slow';
-			if($x264_preset == 'slow' && $b_adapt >= 2 && $me == 'umh' && $rc_lookahead >= 60 && $ref >= 8 && $subme >= 8)
-				$x264_preset = 'slower';
-			if($x264_preset == 'slower' && $bframes >= 8 && $me_range >= 24 && $ref >= 16 && $subme >= 10)
-				$x264_preset = 'veryslow';
-
-			$arr_info['x264_preset'] = $x264_preset;
-
 		}
 
 		if($opt_reencode) {
@@ -435,11 +318,11 @@ foreach($filenames as $filename) {
 			$mp4_filename = str_replace('.mkv', '.mp4', $basename);
 			$ffmpeg->output_filename($mp4_filename);
 			$ffmpeg->add_argument('vcodec', 'copy');
-			if($arr_info['acodec'] == 'aac') {
+			if($media_info['acodec'] == 'aac') {
 				$ffmpeg->add_argument('c:a', 'copy');
 			} else {
 				$ffmpeg->add_argument('c:a', 'aac');
-				$ffmpeg->add_argument('b:a', arr_audio_channel_bitrates_map[$audio_chanenls]);
+				$ffmpeg->add_argument('b:a', $arr_audio_channel_bitrates_map[$media_info['audio_channels']]);
 			}
 			/*
 			if(!is_null($arr_info['scodec']))
@@ -465,7 +348,7 @@ foreach($filenames as $filename) {
 		}
 
 		if($opt_json) {
-			$str_json = json_encode($json, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+			$str_json = json_encode($media_info, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
 			echo "$str_json\n";
 			goto next_episode;
 		}
