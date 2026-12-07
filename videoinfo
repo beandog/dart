@@ -34,6 +34,13 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
+	$parser->addOption('opt_json', array(
+		'short_name' => '-j',
+		'long_name' => '--json',
+		'description' => 'Display in JSON format',
+		'action' => 'StoreTrue',
+		'default' => false,
+	));
 	$parser->addOption('opt_quiet', array(
 		'short_name' => '-q',
 		'long_name' => '--quiet',
@@ -95,16 +102,48 @@
 
 		}
 
+		if($opt_json) {
+
+			$container = pathinfo($video, PATHINFO_EXTENSION);
+
+			$arr = explode('/', $json['streams'][0]['r_frame_rate']);
+			$fps = floatval(bcdiv($arr[0], $arr[1], 2));
+			$duration = intval($duration);
+
+			$video_info = array(
+				'filename' => $filename,
+				'container' => $container,
+				'duration' => $duration,
+				'length' => $d_time,
+				'vcodec' => $json['streams'][0]['codec_name'],
+				'width' => $json['streams'][0]['width'],
+				'height' => $json['streams'][0]['height'],
+				'aspect_ratio' => $json['streams'][0]['display_aspect_ratio'],
+				'pix_fmt' => $json['streams'][0]['pix_fmt'],
+				'color_range' => $json['streams'][0]['color_range'],
+				'color_space' => $json['streams'][0]['color_space'],
+				'fps' => $fps,
+				'acodec' => $json['streams'][1]['codec_name'],
+				'audio_channels' => $json['streams'][1]['channels'],
+				'audio_lang' => $json['streams'][1]['tags']['language'],
+			);
+
+			$str_json = json_encode($video_info, JSON_PRETTY_PRINT);
+
+		}
+
 		if($opt_vcodec)
 			$str = $vcodec;
 		elseif($opt_acodec)
 			$str = $acodec;
 		elseif($opt_duration)
 			$str = $duration;
+		elseif($opt_json)
+			$str = $str_json;
 		else
 			$str = "$vcodec $acodec $d_time";
 
-		if(!$opt_quiet)
+		if(!$opt_quiet && !$opt_json)
 			$str = "$filename $str";
 
 		echo "$str\n";
