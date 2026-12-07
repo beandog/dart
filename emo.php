@@ -103,6 +103,17 @@
 	if($debug)
 		$verbose = true;
 
+	$arr_audio_channel_bitrates_map = array(
+		1 => '160k',
+		2 => '320k',
+		3 => '384k',
+		4 => '512k',
+		5 => '640k',
+		6 => '640k',
+		7 => '768k',
+		8 => '768k',
+	);
+
 	if($opt_delete_metadata) {
 
 		foreach($filenames as $dirname) {
@@ -291,6 +302,7 @@ foreach($filenames as $filename) {
 		$vcodec = '';
 		$crf = '';
 		$preset = '';
+		$bluray = false;
 
 		$cmd_json = "mediainfo --Output=JSON $arg_episode_filename";
 
@@ -317,6 +329,11 @@ foreach($filenames as $filename) {
 		$arr_info['vcodec'] = null;
 		$arr_info['acodec'] = null;
 		$arr_info['scodec'] = null;
+		$arr_info['width'] = null;
+		$arr_info['height'] = null;
+
+		if($json['media']['track'][1]['Width'] == 1920 && $json['media']['track'][1]['Height'] == 1080)
+			$bluray = true;
 
 		$arr_info['episode_mbs'] = (filesize($realpath) / 1048576);
 		if(array_key_exists('Duration', $json['media']['track'][0]))
@@ -349,6 +366,7 @@ foreach($filenames as $filename) {
 			$arr_info['acodec'] = 'aac';
 		else
 			$arr_info['acodec'] = null;
+		$arr_info['audio_channels'] = $json['media']['track'][2]['Channels'];
 		foreach($json['media']['track'] as $arr) {
 			if($arr['@type'] == 'Text')
 				$arr_info['scodec'] = 'cc';
@@ -418,10 +436,10 @@ foreach($filenames as $filename) {
 			$ffmpeg->output_filename($mp4_filename);
 			$ffmpeg->add_argument('vcodec', 'copy');
 			if($arr_info['acodec'] == 'aac') {
-				$ffmpeg->add_argument('acodec', 'copy');
+				$ffmpeg->add_argument('c:a', 'copy');
 			} else {
-				$ffmpeg->add_argument('acodec', 'libfdk_aac');
-				$ffmpeg->add_argument('vbr', '5');
+				$ffmpeg->add_argument('c:a', 'aac');
+				$ffmpeg->add_argument('b:a', arr_audio_channel_bitrates_map[$audio_chanenls]);
 			}
 			/*
 			if(!is_null($arr_info['scodec']))
