@@ -5,6 +5,9 @@
 	require_once 'class.ffmpeg.php';
 	require_once 'dart.episode_functions.php';
 
+	$dart_status= '';
+	require_once 'dart.pcntl.php';
+
 	$hostname = php_uname('n');
 
 	require_once 'Console/CommandLine.php';
@@ -340,6 +343,7 @@ foreach($filenames as $filename) {
 			}
 
 			if(!$opt_dry_run) {
+				$dart_status = 'reencode_episode';
 				passthru($ffmpeg_encode_cmd);
 			}
 

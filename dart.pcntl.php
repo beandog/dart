@@ -31,6 +31,17 @@ if(extension_loaded('posix')) {
 
 		}
 
+		if($dart_status == 'reencode_episode') {
+
+			global $mp4_filename;
+
+			$arg_filename = escapeshellarg($mp4_filename);
+			echo "* Removing $arg_filename\n";
+			if(file_exists($mp4_filename))
+				unlink($mp4_filename);
+
+		}
+
 		posix_kill(posix_getpid(), SIGUSR1);
 
 		exit;
