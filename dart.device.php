@@ -33,9 +33,6 @@
 
 		$os = os();
 
-		if($os == 'wsl')
-			return 'dvd';
-
 		$device_type = get_device_type($device);
 
 		if(!$device_type)
