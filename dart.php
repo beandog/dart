@@ -305,29 +305,6 @@
 
 		drive_ready:
 
-		// Rip-or-skip-o-matic :D
-		/*
-		if($opt_rip_o_matic && $rippy_rip_rip) {
-
-			echo "[Rip-o-Matic!]\n";
-			echo "* Welcome, ".gethostname()."!\n";
-			echo "* Rippy rip directory: $rippy_rip_dir\n";
-
-			$opt_backup = true;
-			$arg_backup_dir = $rippy_rip_dir;
-			if($device == '/dev/sr0' && !$rippy_rip_sr0)
-				$rip_rip_hooray = false;
-			if($device == '/dev/sr1' && !$rippy_rip_sr1)
-				$rip_rip_hooray = false;
-			if(!$rip_rip_hooray) {
-				echo "* $device disabled in local config, skipping\n";
-				goto next_device;
-			}
-			$cmd_ogg = "/usr/bin/ogg123 /usr/share/sounds/freedesktop/stereo/service-login.oga &> /dev/null &";
-			shell_exec($cmd_ogg);
-		}
-		*/
-
 		if($access_device) {
 
 			$disc_type = get_disc_type($device, $debug);
