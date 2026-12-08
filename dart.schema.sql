@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict yldJDJJlnFnjX4s4HKFWThsuRcqlCJAPUu0B8yZTxHAbRxCBu1mwYaVko0v9Jl8
+\restrict 4R2gPU9sq2yTAIw1LhuFAW9mSd2rf2cachfbjgqS6f42CAZJ7FPqx0HD934dAsX
 
 -- Dumped from database version 18.6
 -- Dumped by pg_dump version 18.6
@@ -255,43 +255,6 @@ ALTER SEQUENCE public.cds_id_seq OWNER TO steve;
 --
 
 ALTER SEQUENCE public.cds_id_seq OWNED BY public.cds.id;
-
-
---
--- Name: cells; Type: TABLE; Schema: public; Owner: steve
---
-
-CREATE TABLE public.cells (
-    id integer NOT NULL,
-    track_id integer,
-    ix integer DEFAULT 1 NOT NULL,
-    length double precision DEFAULT 0 NOT NULL,
-    first_sector integer,
-    last_sector integer
-);
-
-
-ALTER TABLE public.cells OWNER TO steve;
-
---
--- Name: cells_id_seq; Type: SEQUENCE; Schema: public; Owner: steve
---
-
-CREATE SEQUENCE public.cells_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER SEQUENCE public.cells_id_seq OWNER TO steve;
-
---
--- Name: cells_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: steve
---
-
-ALTER SEQUENCE public.cells_id_seq OWNED BY public.cells.id;
 
 
 --
@@ -1158,13 +1121,6 @@ ALTER TABLE ONLY public.cds ALTER COLUMN id SET DEFAULT nextval('public.cds_id_s
 
 
 --
--- Name: cells id; Type: DEFAULT; Schema: public; Owner: steve
---
-
-ALTER TABLE ONLY public.cells ALTER COLUMN id SET DEFAULT nextval('public.cells_id_seq'::regclass);
-
-
---
 -- Name: chapters id; Type: DEFAULT; Schema: public; Owner: steve
 --
 
@@ -1318,14 +1274,6 @@ ALTER TABLE ONLY public.cd_tracks
 
 ALTER TABLE ONLY public.cds
     ADD CONSTRAINT cds_pkey PRIMARY KEY (id);
-
-
---
--- Name: cells cells_pkey; Type: CONSTRAINT; Schema: public; Owner: steve
---
-
-ALTER TABLE ONLY public.cells
-    ADD CONSTRAINT cells_pkey PRIMARY KEY (id);
 
 
 --
@@ -1497,14 +1445,6 @@ ALTER TABLE ONLY public.cd_tracks
 
 
 --
--- Name: cells cells_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: steve
---
-
-ALTER TABLE ONLY public.cells
-    ADD CONSTRAINT cells_track_id_fkey FOREIGN KEY (track_id) REFERENCES public.tracks(id) ON DELETE CASCADE;
-
-
---
 -- Name: chapters chapters_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: steve
 --
 
@@ -1612,5 +1552,5 @@ ALTER TABLE ONLY public.tracks
 -- PostgreSQL database dump complete
 --
 
-\unrestrict yldJDJJlnFnjX4s4HKFWThsuRcqlCJAPUu0B8yZTxHAbRxCBu1mwYaVko0v9Jl8
+\unrestrict 4R2gPU9sq2yTAIw1LhuFAW9mSd2rf2cachfbjgqS6f42CAZJ7FPqx0HD934dAsX
 
