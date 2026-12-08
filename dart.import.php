@@ -78,8 +78,6 @@
 			echo "* New audio tracks: $new_audio_tracks\n";
 		if($new_chapters)
 			echo "* New chapters: $new_chapters\n";
-		if($new_cells)
-			echo "* New cells: $new_cells\n";
 
 		if(!$new_dvd)
 			echo "* Updated metadata to latest spec! :D\n";
