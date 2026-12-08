@@ -176,12 +176,6 @@
 			if($count)
 				return true;
 
-			if($this->dvd_tracks_missing_cells()) {
-				if($debug)
-					echo "DVD $dvd_id tracks are missing cells\n";
-				return true;
-			}
-
 			// Check if filesize is not set for tracks
 			$sql = "SELECT COUNT(1) FROM tracks t JOIN chapters c ON c.track_id = t.id WHERE t.dvd_id = $dvd_id AND (t.filesize IS NULL OR c.filesize IS NULL);";
 			$count = $this->get_one($sql);
@@ -323,26 +317,6 @@
 					echo "* Filesize for tracks is using old format\n";
 				return true;
 			}
-
-			return false;
-
-		}
-
-		public function dvd_tracks_missing_cells() {
-
-			$dvd_id = $this->id;
-
-			// Check if VTS or TTN is not imported
-			$sql = "SELECT COUNT(1) from tracks WHERE dvd_id = $dvd_id AND (vts IS NULL OR ttn IS NULL);";
-			$count = $this->get_one($sql);
-			if($count)
-				return true;
-
-			// Check if cells have been imported
-			$sql = "SELECT COUNT(1) FROM cells c JOIN tracks t ON c.track_id = t.id JOIN dvds d ON t.dvd_id = d.id WHERE d.id = $dvd_id;";
-			$count = $this->get_one($sql);
-			if(!$count)
-				return true;
 
 			return false;
 

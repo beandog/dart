@@ -11,7 +11,6 @@
 	$new_title_tracks = 0;
 	$new_audio_tracks = 0;
 	$new_chapters = 0;
-	$new_cells = 0;
 
 	$missing_dvd_metadata = false;
 	$missing_dvd_tracks_metadata = false;
