@@ -94,19 +94,6 @@
 		$opt_import = true;
 	}
 
-	// Same as running 'drip' to do automated rips
-	$ionice = '';
-	if($opt_drip) {
-		$verbose = true;
-		// $opt_eject = true;
-		$opt_encode = true;
-		$opt_log_progress = true;
-		$opt_skip_existing = true;
-		$opt_test_existing = true;
-		$opt_time = true;
-		$ionice = 'ionice -c 2 -n 7';
-	}
-
 	// Make my life simpler
 	if($opt_batch) {
 		$opt_time = true;
@@ -343,7 +330,7 @@
 		}
 
 		// Determine whether we are reading the device
-		if($opt_info || $opt_encode_info || $opt_encode || $opt_drip || $opt_copy || $opt_import || $opt_backup || $opt_geniso || $opt_ffplay || $opt_ffprobe || $opt_remux || $opt_rip_o_matic)
+		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_geniso || $opt_ffplay || $opt_ffprobe || $opt_remux || $opt_rip_o_matic)
 			$access_device = true;
 
 		// echo "# access device: ".($access_device ? "true" : "false")."\n";

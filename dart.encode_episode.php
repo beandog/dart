@@ -49,8 +49,6 @@ if($opt_encode || $opt_copy) {
 
 	if($dvd_encoder == 'ffmpeg') {
 		$encode_command = $ffmpeg_command;
-		if($opt_drip)
-			$encode_command = str_replace("ffmpeg ", "$ionice ffmpeg ", $encode_command);
 	}
 
 	if($disc_type == 'dvd' && $dvd_encoder == 'dvd_copy')
@@ -58,8 +56,6 @@ if($opt_encode || $opt_copy) {
 
 	if($dvd_encoder == 'handbrake') {
 		$encode_command = $handbrake_command;
-		if($opt_drip)
-			$encode_command = "$ionice $encode_command";
 	}
 
 	// if($verbose || $opt_encode_info)
