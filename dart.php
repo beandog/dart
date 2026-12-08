@@ -88,7 +88,6 @@
 	// Prefix to bend!
 	if($opt_encode) {
 		$opt_copy = false;
-		$opt_reumx = false;
 		$opt_skip_existing = true;
 		$opt_time = true;
 	}
