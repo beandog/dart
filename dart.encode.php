@@ -159,9 +159,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 		if($disc_type == 'bluray' && substr($nsix, 0, 2) == '4K')
 			$uhd = true;
 
-		if($opt_experimental && $video_format == 'ntsc' && $dvd_encoder == 'handbrake')
-			$dvd_encoder = 'ffmpeg';
-
 		if($dvd_encoder == 'handbrake')
 			require 'dart.encode_handbrake.php';
 

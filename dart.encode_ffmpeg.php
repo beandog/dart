@@ -170,9 +170,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	if($prefix)
 		$filename = $prefix.$filename;
 
-	if($opt_experimental)
-		$filename = "alpha-$filename";
-
 	$str_metadata = "encoder_settings=ffmpeg=$ffmpeg_version";
 	if($ivtc_video)
 		$str_metadata .= ",ivtc=yes";
