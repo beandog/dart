@@ -336,48 +336,6 @@
 
 			$cmd[] = "-i $arg_input";
 
-			/*
-			if(($this->disc_type == 'dvd'|| $this->disc_type == 'dvdcopy') && $ffmpeg) {
-
-				$cmd[] = "-map 'v'";
-
-				if(count($this->audio_streams) && $this->ffmpeg) {
-					foreach($this->audio_streams as $streamid) {
-						$cmd[] = "-map 'i:$streamid'";
-					}
-				}
-
-				// This should probably be okay ........ just assume first is English
-				if($this->subtitles && count($this->subtitle_streams) && $this->ffmpeg) {
-					$cmd[] = "-map 'i:0x20?'";
-				}
-
-			}
-			*/
-
-			/*
-			if($this->disc_type == 'bluray' && $ffmpeg) {
-
-				$cmd[] = "-map 'v:0'";
-
-				if(count($this->audio_streams)) {
-					foreach($this->audio_streams as $streamid) {
-						if(is_numeric($streamid[0]))
-							$cmd[] = "-map 'i:$streamid'";
-						else
-							$cmd[] = "-map '$streamid'";
-					}
-				}
-
-				if($this->subtitles && count($this->subtitle_streams)) {
-					foreach($this->subtitle_streams as $streamid) {
-						$cmd[] = "-map 'i:$streamid'";
-					}
-				}
-
-			}
-			*/
-
 			$args = array();
 
 			if($this->output_opts)
