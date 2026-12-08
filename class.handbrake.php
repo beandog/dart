@@ -16,7 +16,6 @@
 		// DVD source
 		public $device;
 		public $dvd_num_audio_tracks;
-		public $dvd_num_subtitles;
 
 		// Audio
 		public $audio = true;
@@ -29,8 +28,6 @@
 		public $ending_chapter;
 
 		// Subtitles
-		public $subtitles = false;
-		public $subtitle_tracks = array();
 		public $closed_captioning = false;
 		public $closed_captioning_ix = null;
 
@@ -66,10 +63,6 @@
 				$this->audio_tracks[] = $int;
 		}
 
-		public function enable_subtitles() {
-			$this->subtitles = true;
-		}
-
 		/**
 		 * Add an audio stream id to be encoded.
 		 *
@@ -103,60 +96,6 @@
 		public function dvdnav($bool = true) {
 			if($bool)
 				$this->add_option('no-dvdnav');
-		}
-
-		public function add_subtitle_track($int) {
-			$int = abs(intval($int));
-			$this->subtitle_tracks[] = $int;
-		}
-
-		/**
-		 * Check to see if the closed captioning exists, and if so
-		 * go ahead and add it to the list of subtitles to include.
-		 *
-		 * @param boolean added
-		 */
-		public function add_closed_captioning() {
-
-			if(!$this->scan_complete)
-				$this->scan();
-
-			if($this->closed_captioning) {
-				$this->add_subtitle_track($this->closed_captioning_ix);
-				return true;
-			} else
-				return false;
-
-		}
-
-		/**
-		 * Add a subtitle stream id
-		 *
-		 * @param string subtitle track stream id
-		 * @return boolean success
-		 */
-		public function add_subtitle_stream($stream_id) {
-
-			if(!$this->scan_complete)
-				$this->scan();
-
-			if($this->dvd_has_subtitle_stream_id($stream_id)) {
-
-				// 0x20 = 32
-				$subtitle_stream_idx = $stream_id - 32;
-
-				// Check to make sure the stream exists
-				if(!array_key_exists($subtitle_stream_idx, $this->dvd['streams']['subtitle']))
-					return false;
-
-				$subtitle_track = $this->dvd['streams']['subtitle'][$subtitle_stream_idx]['track'];
-				$this->add_subtitle_track($subtitle_track);
-				return true;
-
-			}
-
-			return false;
-
 		}
 
 		public function get_options() {
@@ -197,18 +136,6 @@
 					$this->arguments['audio'] = $str;
 				}
 
-			}
-
-			/** Subtitles **/
-
-			// Add subtitle tracks
-			if(count($this->subtitle_tracks) && $this->subtitles) {
-				$str = implode(',', $this->subtitle_tracks);
-				$this->arguments['subtitle'] = $str;
-			}
-
-			if(!$this->subtitles) {
-				$this->arguments['subtitle'] = 'none';
 			}
 
 			/**
@@ -260,13 +187,10 @@
 			$options = '';
 
 			$this->dvd['streams']['audio'] = array();
-			$this->dvd['streams']['subtitle'] = array();
 
 			$stream_ix['audio'] = 1;
-			$stream_ix['subtitle'] = 1;
 
 			$this->dvd_num_audio_tracks = count($this->dvd['streams']['audio']);
-			$this->dvd_num_subtitles = count($this->dvd['streams']['subtitle']);
 
 			if($this->track)
 				$options = "--title ".$this->track;
@@ -344,8 +268,6 @@
 
 				if(substr($scan_stream, 0, 6) == 'id=0x8')
 					$stream_type = 'audio';
-				elseif(substr($scan_stream, 0, 6) == 'id=0x2' || substr($scan_stream, 0, 6) == 'id=0x3')
-					$stream_type = 'subtitle';
 				else
 					break;
 
@@ -378,7 +300,6 @@
 
 			if(count($closed_captioning)) {
 				$this->closed_captioning = true;
-				$this->closed_captioning_ix = $this->dvd_num_subtitles + 1;
 			}
 
 			$this->scan_complete = true;

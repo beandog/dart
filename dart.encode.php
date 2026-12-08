@@ -91,10 +91,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 
 	$hardware = 'nvidia';
 
-	$encode_subtitles = false;
-	if($opt_subtitles)
-		$encode_subtitles = true;
-
 	$ffmpeg_version = trim(shell_exec("ffmpeg -version | head -n 1 | cut -d ' ' -f 3"));
 
 	// Display the episode names
@@ -330,15 +326,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 			else
 				$ffmpeg->add_argument('map', "i:$audio_streamid");
 
-			// HD Blu-rays, first PGS is 0x1200
-			// UHD Blu-rays, first PGS is 0x12a0 (usually, 4KSAN has 1200)
-			/*
-			if($encode_subtitles) {
-				$ffmpeg->enable_subtitles();
-				$ffmpeg->add_subtitle_stream('0x1200?');
-				$ffmpeg->add_subtitle_stream('0x12a0?');
-			}
-			*/
 			$ffmpeg->add_option('sn');
 
 			$ffmpeg->add_argument('metadata:s', 'language=eng');

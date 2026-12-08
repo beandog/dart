@@ -46,12 +46,6 @@
 		public $acodec_opts = '';
 		public $audio_streams = array();
 
-		// Subtitles
-		public $subtitles = false;
-		public $scodec = 'copy';
-		public $subtitle_streams = array();
-		public $remove_cc = false;
-
 		public function debug($bool = true) {
 			$this->debug = $this->verbose = boolval($bool);
 		}
@@ -135,10 +129,6 @@
 			$this->dvd_track = $track;
 		}
 
-		public function enable_subtitles() {
-			$this->subtitles = true;
-		}
-
 		// Closed captioning streams in ffmpeg are always garbled, so allow removing them
 		// https://trac.ffmpeg.org/wiki/HowToExtractAndRemoveClosedCaptions
 		public function remove_closed_captioning() {
@@ -188,15 +178,6 @@
 
 			if($streamid)
 				$this->audio_streams[] = $streamid;
-
-		}
-
-		public function add_subtitle_stream($streamid = '0x20') {
-
-			$streamid = trim($streamid);
-
-			if($streamid)
-				$this->subtitle_streams[] = $streamid;
 
 		}
 
