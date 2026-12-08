@@ -9,7 +9,6 @@
 		$all_devices = array('/dev/sr0');
 	elseif($os == 'wsl') {
 		$all_devices = array('D:\\');
-		$debug = true;
 	}
 	$dart_status = '';
 
