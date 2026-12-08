@@ -4,7 +4,6 @@
 
 		public $debug = false;
 		public $verbose = false;
-		public $quiet = false;
 
 		// ffmpeg
 		public $encoder = 'ffmpeg';
@@ -59,13 +58,6 @@
 
 		public function verbose($bool = true) {
 			$this->verbose = boolval($bool);
-		}
-
-		public function quiet($bool = true) {
-			$bool = boolval($bool);
-			if($bool == false)
-				$this->debug = $this->verbose = false;
-			$this->quiet = $bool;
 		}
 
 		public function overwrite($bool) {
@@ -306,9 +298,6 @@
 			} elseif($this->verbose) {
 				$cmd[] = "-report";
 				$cmd[] = "-loglevel 'info'";
-			} elseif($this->quiet) {
-				$cmd[] = "-v 'quiet'";
-				$cmd[] = '-stats';
 			} else {
 				$cmd[] = "-loglevel 'quiet' -stats";
 			}

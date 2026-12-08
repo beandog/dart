@@ -12,9 +12,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	if($verbose)
 		$ffmpeg->verbose();
 
-	if($quiet || $opt_encode)
-		$ffmpeg->quiet();
-
 	if($os == 'wsl' && $device_type == 'wsl')
 		$ffmpeg->use_exe(true);
 	else

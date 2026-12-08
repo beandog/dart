@@ -19,12 +19,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('quiet', array(
-		'long_name' => '--quiet',
-		'description' => 'Minimal display output when encoding',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_info', array(
 		'long_name' => '--info',
 		'description' => 'Display metadata about a DVD',
