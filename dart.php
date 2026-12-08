@@ -324,7 +324,7 @@
 		}
 
 		// Determine whether we are reading the device
-		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_geniso || $opt_ffplay || $opt_ffprobe || $opt_remux || $opt_rip_o_matic)
+		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_ffplay || $opt_ffprobe || $opt_remux || $opt_rip_o_matic)
 			$access_device = true;
 
 		// echo "# access device: ".($access_device ? "true" : "false")."\n";
@@ -489,7 +489,6 @@
 		require 'dart.info.php';
 		require 'dart.encode.php';
 		require 'dart.backup.php';
-		require 'dart.geniso.php';
 
 		// goto point for next device -- skip here for any reason that the initial
 		// dart calls failed to acess the DVD or device, and it needs to move on.
