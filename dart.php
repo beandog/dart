@@ -137,23 +137,6 @@
 
 	}
 
-	if($opt_cd) {
-
-		if($os != 'tux') {
-			echo "Ripping CDs only supported on Linux\n";
-			exit;
-		}
-
-		if(!count($devices))
-			$devices = $all_devices;
-
-		foreach($devices as $device)
-			require 'dart.cd.php';
-
-		exit;
-
-	}
-
 	if($opt_nsix)
 		$opt_iso_filename = true;
 
