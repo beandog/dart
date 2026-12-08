@@ -316,10 +316,7 @@
 				$disc_name = 'DVD';
 			elseif($disc_type == 'bluray')
 				$disc_name = 'Blu-ray';
-			elseif($disc_type == 'cd') {
-				require_once 'dart.cd.php';
-				goto next_device;
-			} else
+			else
 				goto next_device;
 
 			if(!($opt_encode || $opt_encode_info)) {

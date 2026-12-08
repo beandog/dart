@@ -49,7 +49,7 @@
 
 			$str = trim(shell_exec($cmd));
 
-			if($str == 'dvd' || $str == 'bluray' || $str == 'cd')
+			if($str == 'dvd' || $str == 'bluray')
 				return $str;
 
 			return '';
@@ -73,7 +73,7 @@
 
 		$str = trim(shell_exec($cmd));
 
-		if($str == 'dvd' || $str == 'bluray' || $str == 'cd')
+		if($str == 'dvd' || $str == 'bluray')
 			return $str;
 
 		return '';
