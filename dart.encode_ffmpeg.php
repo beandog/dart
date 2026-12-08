@@ -89,7 +89,7 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 		$ffmpeg->add_argument('aq-strength', '10');
 	/*
 	// Features not available on GTX 1060
-	if($hostname != 'tobe') {
+	if(php_uname('n') != 'tobe') {
 		$ffmpeg->add_argument('temporal-aq', '1');
 		$ffmpeg->add_argument('bf', '3');
 		$ffmpeg->add_argument('b_ref_mode', 'middle');

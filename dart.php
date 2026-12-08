@@ -11,8 +11,6 @@
 		$all_devices = array('D:\\');
 		$debug = true;
 	}
-	$hostname = php_uname('n');
-	$hostname = str_replace('.beandog.org', '', $hostname);
 	$dart_status = '';
 
 	// Overrides to defaults
