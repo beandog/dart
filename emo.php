@@ -333,7 +333,6 @@ foreach($filenames as $filename) {
 			*/
 			$ffmpeg->add_option('sn');
 			$ffmpeg->add_argument('map_metadata', '0');
-			$ffmpeg->add_argument('movflags', '+faststart');
 			$ffmpeg->add_option('n');
 
 			$ffmpeg_encode_cmd = $ffmpeg->get_executable_string();
