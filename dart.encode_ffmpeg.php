@@ -188,8 +188,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 		$str_metadata .= ",crop=no";
 	if($use_pipe)
 		$str_metadata .= ',use_pipe';
-	if($remux_video)
-		$str_metadata .= ',remux';
 	$ffmpeg->add_argument('metadata', $str_metadata);
 
 	if($opt_qa)
@@ -204,8 +202,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	$ffmpeg->set_encoder($dvd_encoder);
 
 	$ffmpeg->use_pipe($use_pipe);
-
-	$ffmpeg->remux_video($remux_video);
 
 	if($use_pipe) {
 

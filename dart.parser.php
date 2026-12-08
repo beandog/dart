@@ -147,12 +147,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('opt_remux', array(
-		'long_name' => '--remux',
-		'description' => 'Remux a DVD episode using ffmpeg for debugging',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_copy', array(
 		'long_name' => '--copy',
 		'description' => 'Copy DVD / Blu-ray tracks to filesystem',

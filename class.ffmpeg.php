@@ -9,7 +9,6 @@
 		public $encoder = 'ffmpeg';
 		public $ffmpeg = false;
 		public $use_pipe = false;
-		public $remux_video = false;
 		public $ffmpeg_opts = array();
 		public $ffmpeg_args = array();
 		public $metadata = array();
@@ -71,10 +70,6 @@
 
 		public function use_exe($bool = true) {
 			$this->use_exe = boolval($bool);
-		}
-
-		public function remux_video($bool = true) {
-			$this->remux_video = boolval($bool);
 		}
 
 		public function add_metadata($key, $value) {
@@ -222,7 +217,6 @@
 			$ffmpeg = false;
 
 			$use_pipe = $this->use_pipe;
-			$remux_video = $this->remux_video;
 
 			if($encoder == 'ffmpeg') {
 				$ffmpeg = true;

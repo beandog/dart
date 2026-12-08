@@ -24,11 +24,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 	if($opt_pipe)
 		$use_pipe = true;
 
-	if($opt_remux)
-		$remux_video = true;
-	else
-		$remux_video = false;
-
 	if($disc_type == 'dvd' && $dvd_encoder == '')
 		$dvd_encoder = 'ffmpeg';
 	elseif($disc_type == 'bluray' && $dvd_encoder == '')
@@ -114,8 +109,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 			$prefix .= "ffmpeg-qa-";
 		elseif($opt_qa && $dvd_encoder == 'ffmpeg' && $use_pipe)
 			$prefix .= "ffmpeg+pipe-qa-";
-		elseif($opt_qa && $dvd_encoder == 'ffmpeg' && $remux_video)
-			$prefix .= "remux-";
 
 		if($arg_vf) {
 			$vf_name = current(explode('=', $arg_vf));

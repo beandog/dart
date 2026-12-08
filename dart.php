@@ -94,16 +94,6 @@
 		$opt_test_existing = true;
 	}
 
-	// Check for both and limit to one (don't guess!)
-	if($opt_remux && $opt_copy) {
-		echo "Passed --copy and --remux, use only one\n";
-		exit;
-	}
-
-	// Passing --remux can be a short cut to use ffmpeg
-	if($opt_remux)
-		$opt_ffmpeg = true;
-
 	// Passing --pipe can be a short cut to use ffmpeg
 	if($opt_pipe)
 		$opt_ffmpeg = true;
@@ -238,7 +228,7 @@
 		}
 	}
 
-	if(!count($devices) && ($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_backup || $opt_import || $opt_remux))
+	if(!count($devices) && ($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_backup || $opt_import))
 		$devices = $all_devices;
 
 	foreach($devices as $device) {
@@ -321,7 +311,7 @@
 		}
 
 		// Determine whether we are reading the device
-		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_remux || $opt_rip_o_matic)
+		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_rip_o_matic)
 			$access_device = true;
 
 		// echo "# access device: ".($access_device ? "true" : "false")."\n";
@@ -393,11 +383,6 @@
 				goto next_device;
 			} else
 				goto next_device;
-
-			if($disc_type == 'bluray' && $opt_remux) {
-				echo "Use --encode-info with --ffmpeg or --pipe to copy or remux playlists\n";
-				goto next_device;
-			}
 
 			if(!($opt_encode || $opt_encode_info)) {
 				echo "[$disc_name]\n";

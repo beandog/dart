@@ -1,6 +1,6 @@
 <?php
 
-if($disc_type == 'dvd' && ($dvd_encoder == 'dvd_copy' || $dvd_encoder == 'dvd_remux')) {
+if($disc_type == 'dvd' && $dvd_encoder == 'dvd_copy') {
 
 	$dvd_copy = new DVDCopy();
 
