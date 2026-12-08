@@ -13,7 +13,6 @@
 	}
 	$hostname = php_uname('n');
 	$hostname = str_replace('.beandog.org', '', $hostname);
-	$batch_mode = false;
 	$dart_status = '';
 
 	// Overrides to defaults
@@ -82,13 +81,6 @@
 		$access_device = true;
 		// $opt_eject = true;
 		$opt_import = true;
-	}
-
-	// Make my life simpler
-	if($opt_batch) {
-		$opt_time = true;
-		$opt_encode_info = true;
-		$opt_test_existing = true;
 	}
 
 	// Passing --pipe can be a short cut to use ffmpeg

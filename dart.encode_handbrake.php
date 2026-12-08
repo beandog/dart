@@ -42,7 +42,7 @@ if($disc_type == 'dvd' && $dvd_encoder == 'handbrake' && ($opt_encode_info || $o
 
 	/** Final filename */
 
-	if($prefix && !$opt_batch)
+	if($prefix)
 		$filename = $prefix.$filename;
 
 	$handbrake->add_argument('output', $filename);
