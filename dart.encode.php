@@ -95,11 +95,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 		elseif($opt_qa && $dvd_encoder == 'ffmpeg' && $use_pipe)
 			$prefix .= "ffmpeg+pipe-qa-";
 
-		if($arg_vf) {
-			$vf_name = current(explode('=', $arg_vf));
-			$prefix .= "vf-$vf_name-";
-		}
-
 		// Skip existing output files
 		if(file_exists($filename) && $opt_skip_existing)
 			continue;

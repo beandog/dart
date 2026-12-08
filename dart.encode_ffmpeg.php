@@ -61,9 +61,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 			$vf .= ",crop=$vf_crop";
 	}
 
-	if($arg_vf)
-		$vf .= ",$arg_vf";
-
 	// Can use chapters when not piping
 	if(!$use_pipe) {
 		$starting_chapter = $episodes_model->starting_chapter;
