@@ -21,12 +21,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('opt_fetch', array(
-		'long_name' => '--fetch',
-		'description' => 'Fetch a copy of the current episode',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_upload', array(
 		'long_name' => '--upload',
 		'description' => 'Upload episode to media server',
@@ -440,26 +434,6 @@ foreach($filenames as $filename) {
 			}
 
 		}
-
-	}
-
-	if($opt_fetch) {
-
-		$hostname = gethostname();
-		if($hostname == "dlna" || $hostname == "dlna.beandog.org")
-			goto next_episode;
-
-		if($basename == $emo_filename)
-			goto next_episode;
-
-		if(file_exists($emo_filename)) {
-			echo "# $emo_filename exists, skipping\n";
-			goto next_episode;
-		}
-
-		echo "# Fetching $emo_filename ...\n";
-		$cmd = "scp dlna:/media/*/$emo_filename .";
-		passthru($cmd);
 
 	}
 
