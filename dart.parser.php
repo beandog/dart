@@ -153,12 +153,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('arg_track', array(
-		'long_name' => '--track',
-		'description' => 'Limit to track number',
-		'action' => 'StoreString',
-		'default' => '',
-	));
 	$parser->addOption('arg_vf', array(
 		'long_name' => '--vf',
 		'description' => 'Add custom vf settings to ffmpeg',
