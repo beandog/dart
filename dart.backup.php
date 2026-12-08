@@ -11,11 +11,6 @@
 
 		$backup_passed = null;
 
-		if($arg_backup_dir) {
-			$cwdir = getcwd();
-			chdir($arg_backup_dir);
-		}
-
 		/** ISO Information **/
 		echo "[ISO]\n";
 
@@ -51,8 +46,6 @@
 		$target_iso .= ".iso";
 
 		$backup_dir = '.';
-		if($arg_backup_dir)
-			$backup_dir = $arg_backup_dir;
 
 		$isos_dir = $backup_dir;
 		$target_iso = "$isos_dir/$target_iso";
@@ -220,8 +213,6 @@
 
 		// Dump to current directory by default -- not scanning device to get name
 		$backup_dir = "makemkv.$disc_type.".basename($device).".iso";
-		if($arg_backup_dir)
-			$backup_dir = $arg_backup_dir;
 
 		// Forcing skip-existing here since backing up a bluray takes a long time
 		if(is_dir($backup_dir))
@@ -239,9 +230,6 @@
 		goto next_disc;
 
 	}
-
-	if($arg_backup_dir)
-		chdir($cwdir);
 
 	next_disc:
 

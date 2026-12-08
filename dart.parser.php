@@ -44,12 +44,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('arg_backup_dir', array(
-		'long_name' => '--backup-dir',
-		'description' => 'Set target backup directory',
-		'action' => 'StoreString',
-		'default' => '',
-	));
 	$parser->addOption('opt_makemkv', array(
 		'long_name' => '--makemkv',
 		'description' => 'Use MakeMKV for backup',
