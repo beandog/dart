@@ -10,7 +10,6 @@
 	// is brought to spec
 	$new_title_tracks = 0;
 	$new_audio_tracks = 0;
-	$new_subtitle_tracks = 0;
 	$new_chapters = 0;
 	$new_cells = 0;
 
@@ -77,8 +76,6 @@
 			echo "* New title tracks: $new_title_tracks\n";
 		if($new_audio_tracks)
 			echo "* New audio tracks: $new_audio_tracks\n";
-		if($new_subtitle_tracks)
-			echo "* New subtitle tracks: $new_subtitle_tracks\n";
 		if($new_chapters)
 			echo "* New chapters: $new_chapters\n";
 		if($new_cells)
