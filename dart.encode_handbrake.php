@@ -26,7 +26,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'handbrake' && ($opt_encode_info || $o
 	$handbrake->add_argument('encoder-preset', 'slowest');
 	$handbrake->add_option('bwdif=bob');
 	$handbrake->add_option('markers');
-	$handbrake->add_option('optimize');
 
 	/** Audio **/
 
