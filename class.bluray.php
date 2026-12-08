@@ -29,7 +29,6 @@
 		public $playlist_seconds;
 		public $title_track_chapters;
 		public $title_track_audio_tracks;
-		public $title_track_subtitle_tracks;
 
 		// Bluray Video
 		public $video_track;
@@ -45,11 +44,6 @@
 		public $audio_track_codec;
 		public $audio_track_format;
 		public $audio_track_channels;
-
-		// Bluray Subtitle
-		public $subtitle_track;
-		public $subtitle_stream;
-		public $subtitle_track_lang_code;
 
 		// Bluray Chapter
 		public $chapter;
@@ -354,7 +348,6 @@
 
 			$this->title_track_chapters = $this->title_track_chapters();
 			$this->title_track_audio_tracks = $this->title_track_audio_tracks();
-			$this->title_track_subtitle_tracks = $this->title_track_subtitle_tracks();
 
 			$this->video_codec = $this->video_codec();
 			$this->video_stream = $this->video_stream();
@@ -400,15 +393,6 @@
 				return 0;
 
 			return count($this->playlist_info['audio']);
-
-		}
-
-		private function title_track_subtitle_tracks() {
-
-			if(!array_key_exists('subtitles', $this->playlist_info))
-				return 0;
-
-			return count($this->playlist_info['subtitles']);
 
 		}
 
@@ -479,26 +463,6 @@
 				$this->audio_track_channels = 2;
 			else
 				$this->audio_track_channels = 0;
-
-			return true;
-
-		}
-
-		/** DVD Subtitle Track **/
-
-		public function load_subtitle_track($playlist, $subtitle_track) {
-
-			$playlist = abs(intval($playlist));
-			$subtitle_track = abs(intval($subtitle_track));
-
-			$this->load_playlist($playlist);
-
-			$this->subtitle_track = $subtitle_track;
-			$this->subtitle_track_info = $this->playlist_info['subtitles'][$this->subtitle_track - 1];
-			$this->subtitle_track = $subtitle_track;
-			$this->subtitle_track_active = 1;
-			$this->subtitle_track_lang_code = $this->subtitle_track_info['language'];
-			$this->subtitle_track_stream_id = $this->subtitle_track_info['stream'];
 
 			return true;
 
