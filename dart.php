@@ -11,7 +11,6 @@
 		$all_devices = array('D:\\');
 		$debug = true;
 	}
-	$export_dir = getenv('HOME').'/dvds/';
 	$hostname = php_uname('n');
 	$hostname = str_replace('.beandog.org', '', $hostname);
 	$batch_mode = false;
@@ -65,8 +64,6 @@
 		$opt_eject = true;
 		$opt_skip_existing = true;
 		$opt_time = true;
-		$arg_export_dir = $rippy_rip_dir;
-		chdir($arg_export_dir);
 
 		// Testing
 		/*
@@ -200,15 +197,6 @@
 
 		exit;
 
-	}
-
-	// Used by rip-o-matic
-	if($opt_encode && $arg_export_dir) {
-		if(!is_dir($arg_export_dir)) {
-			$d_arg_export_dir = escapeshellarg($arg_export_dir);
-			echo "* Export directory $d_arg_export_dir is invalid\n";
-			exit;
-		}
 	}
 
 	if(!count($devices) && ($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_backup || $opt_import))

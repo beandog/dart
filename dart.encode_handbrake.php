@@ -45,11 +45,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'handbrake' && ($opt_encode_info || $o
 	if($prefix && !$opt_batch)
 		$filename = $prefix.$filename;
 
-	if($arg_export_dir != '.') {
-		$export_dir = realpath($arg_export_dir);
-		$filename = $export_dir.'/'.$filename;
-	}
-
 	$handbrake->add_argument('output', $filename);
 
 	$handbrake_command = $handbrake->get_executable_string();

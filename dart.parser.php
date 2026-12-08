@@ -44,12 +44,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('arg_export_dir', array(
-		'long_name' => '--export-dir',
-		'description' => 'Rip episodes into directory',
-		'action' => 'StoreString',
-		'default' => '.',
-	));
 	$parser->addOption('opt_backup', array(
 		'long_name' => '--backup',
 		'description' => 'Backup device to filesystem',
