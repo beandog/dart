@@ -69,7 +69,6 @@
 	if($opt_rip_o_matic && $rippy_rip_rip) {
 		echo "[ DVD Rip-o-Matic! ]\n";
 		$opt_encode = true;
-		$opt_close_tray = true;
 		$opt_eject = true;
 		$opt_skip_existing = true;
 		$opt_time = true;
@@ -91,7 +90,6 @@
 	// Designed for use with a udev trigger so that discs will auto-rip
 	if($opt_backup) {
 		$access_device = true;
-		$opt_close_tray = true;
 		// $opt_eject = true;
 		$opt_import = true;
 	}
@@ -100,7 +98,6 @@
 	$ionice = '';
 	if($opt_drip) {
 		$verbose = true;
-		$opt_close_tray = true;
 		// $opt_eject = true;
 		$opt_encode = true;
 		$opt_log_progress = true;
@@ -360,9 +357,6 @@
 			echo "[Device Hardware]\n";
 			echo "* Drive $arg_device\n";
 			$drive = new DVDDrive($device, $debug);
-
-			if($opt_close_tray)
-				$drive->close_tray($disc_type);
 
 			$drive_status = $drive->get_status();
 
