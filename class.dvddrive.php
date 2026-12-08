@@ -93,7 +93,6 @@
 		function get_status() {
 
 			global $os;
-			global $ps1_dirname;
 
 			$arg_device = escapeshellarg($this->device);
 
@@ -153,36 +152,8 @@
 			}
 
 			if($os == 'wsl') {
-
 				echo "WSL not supported, assuming it is okay\n";
 					return 0;
-
-				$ps1_filename = $ps1_dirname."dvd_drive_status.ps1";
-				if($os == 'wsl')
-					$cmd = "powershell.exe -File '$ps1_filename' $arg_device";
-				elseif($os == 'windows')
-					$cmd = "powershell.exe -InputFormat none -File $ps1_filename $arg_device";
-
-				if($this->debug)
-					echo "* Executing $cmd\n";
-
-				exec($cmd, $arr);
-
-				$str = implode("\n", $arr);
-
-				$json = json_decode($str, true);
-
-				if($json['has_media'] == 1) {
-					$status = 'has media :D';
-					$message = 'Drive is ready and has media';
-					$ready = true;
-					$retval = 0;
-				} else {
-					$status = 'device ready';
-					$message = 'Drive is ready but there is no media';
-					$retval = 1;
-				}
-
 			}
 
 			echo "$status\n";
