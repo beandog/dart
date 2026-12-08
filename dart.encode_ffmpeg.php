@@ -160,24 +160,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	$ffmpeg->add_argument('c:a', 'aac');
 	$ffmpeg->add_argument('b:a', $audio_bitrate);
 
-	/** Subtitles **/
-	if($encode_subtitles) {
-
-		// ffmpeg doesn't always have indexing properly from DVD, and it looks like there are
-		// some off by one (see MOTU2), so keep it simple. If there is *any* English one, then
-		// map them. Normally there is only one, of course, but this will net all of them.
-		if($tracks_model->get_num_active_subp_tracks('en')) {
-
-			$ffmpeg->add_argument('scodec', 'copy');
-
-			// MOTU2 is one I've run into that has two English ones. One is labeled as
-			// 'Widescreen' and another as 'Letterbox'.
-			$ffmpeg->add_argument('map', 's:m:language:eng');
-
-		}
-
-	}
-
 	// Remove closed captioning. There are only 367 cartoon episodes that have CC and *not* vobsub
 	// TMNT '87 (208), TMNT 2012 (119), Droopy, and Scooby-Doo Show
 	// It adds an extra step to encoding because they have to be extracted first.
