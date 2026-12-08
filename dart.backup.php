@@ -85,13 +85,6 @@
 				goto next_disc;
 			}
 
-			// If we have access to the device, and we
-			// are trying to dump it, and the output filename
-			// already exists, just eject the drive.
-			if($target_iso_exists && $opt_backup) {
-				echo "* Filename: $display_iso exists\n";
-			}
-
 			// See if backing up individual title sets
 			if($dvds_model->has_max_tracks())
 				$opt_title_sets = true;

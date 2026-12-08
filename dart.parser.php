@@ -25,13 +25,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('opt_eject', array(
-		'short_name' => '-j',
-		'long_name' => '--eject',
-		'description' => 'Eject disc when finished',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_close_tray', array(
 		'short_name' => '-t',
 		'description' => 'Close drive tray',

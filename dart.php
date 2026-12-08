@@ -92,7 +92,7 @@
 	if($opt_backup) {
 		$access_device = true;
 		$opt_close_tray = true;
-		$opt_eject = true;
+		// $opt_eject = true;
 		$opt_import = true;
 	}
 
@@ -101,7 +101,7 @@
 	if($opt_drip) {
 		$verbose = true;
 		$opt_close_tray = true;
-		$opt_eject = true;
+		// $opt_eject = true;
 		$opt_encode = true;
 		$opt_log_progress = true;
 		$opt_skip_existing = true;
@@ -372,7 +372,6 @@
 			} else {
 				$has_media = false;
 				echo "* Drive $arg_device does not have any media\n";
-				$drive->eject();
 				goto next_device;
 			}
 
@@ -520,37 +519,6 @@
 		// goto point for next device -- skip here for any reason that the initial
 		// dart calls failed to acess the DVD or device, and it needs to move on.
 		next_device:
-
-		$ejected = false;
-
-		// If archiving, everything would have happened by now,
-		// so eject the drive.
-		if($opt_import && $new_dvd && $device_is_hardware) {
-			echo "* Ready to archive next disc, opening tray!\n";
-			if(!$ejected) {
-				$drive->eject();
-				$ejected = true;
-			}
-		}
-
-		if($device_is_hardware && $opt_eject && !$ejected)
-			passthru("dvd_eject $device &> /dev/null");
-
-		/*
-		if($opt_rip_o_matic && $rippy_rip_rip && $rip_rip_hooray) {
-			$cmd_ogg = "/usr/bin/ogg123 /usr/share/sounds/freedesktop/stereo/service-logout.oga &> /dev/null &";
-			shell_exec($cmd_ogg);
-
-			if($backup_passed === true && !$ejected) {
-				$drive->eject();
-			} elseif($backup_passed === false) {
-				$cmd_ogg = "/usr/bin/ogg123 /usr/share/sounds/freedesktop/stereo/trash-empty.oga &> /dev/null &";
-				shell_exec($cmd_ogg);
-			}
-
-		}
-		*/
-
 
 	}
 
