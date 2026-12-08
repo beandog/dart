@@ -83,8 +83,5 @@
 
 	}
 
-	if($missing_episode_metadata)
-		require 'dart.import.episodes.php';
-
 	next_disc:
 
