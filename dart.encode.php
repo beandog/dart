@@ -1,7 +1,7 @@
 <?php
 
 // Display encode instructions about a disc
-if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg || $opt_ffprobe)) {
+if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg)) {
 
 	// Override in config.local.php
 	if(isset($config_qa_max))
@@ -38,8 +38,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 		$dvd_encoder = 'handbrake';
 	elseif($opt_ffmpeg)
 		$dvd_encoder = 'ffmpeg';
-	elseif($opt_ffprobe)
-		$dvd_encoder = 'ffprobe';
 
 	if($opt_ffmpeg && !$opt_pipe)
 		$use_pipe = false;
@@ -181,52 +179,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 			passthru($dvd_copy_command);
 
 			continue;
-
-		}
-
-		if($disc_type == 'bluray' && $dvd_encoder == 'ffprobe') {
-
-			if($disc_type == 'bluray') {
-
-				$dvd_bugs = $dvds_model->get_bugs();
-
-				$ffmpeg->set_disc_type('bluray');
-
-				$ffmpeg->input_filename($device);
-
-				$ffmpeg->input_track($tracks_model->ix);
-
-				$starting_chapter = $episodes_model->starting_chapter;
-				if($starting_chapter)
-					$ffmpeg->set_chapters($starting_chapter, null);
-
-			}
-
-			if($opt_encode_info) {
-				echo "$ffmpeg_command\n";
-				continue;
-			}
-
-			// If you ever feel like showing it in JSON
-			/*
-			$opt_json = false;
-			if($opt_json) {
-				$ffmpeg_command .= ' -show_format -of json -show_streams 2> /dev/null';
-				passthru($ffmpeg_command);
-				continue;
-			}
-
-			echo "[Probing]\n";
-			$arg_device = escapeshellarg($device);
-			echo "* Source: $arg_device\n";
-			echo "* Track: ".$tracks_model->ix."\n";
-
-			echo "[ffmpeg]\n";
-
-			passthru($ffmpeg_command);
-
-			continue;
-			*/
 
 		}
 

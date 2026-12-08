@@ -129,12 +129,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('opt_ffprobe', array(
-		'long_name' => '--ffprobe',
-		'description' => 'Use ffprobe to get DVD information',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_pipe', array(
 		'long_name' => '--pipe',
 		'description' => 'Use dvd_copy or bluray_copy to pipe to ffmpeg',

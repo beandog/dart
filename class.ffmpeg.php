@@ -8,7 +8,6 @@
 		// ffmpeg
 		public $encoder = 'ffmpeg';
 		public $ffmpeg = false;
-		public $ffprobe = false;
 		public $use_pipe = false;
 		public $remux_video = false;
 		public $ffmpeg_opts = array();
@@ -61,8 +60,6 @@
 
 			if($str == 'ffmpeg')
 				$this->ffmpeg = true;
-			elseif($str == 'ffprobe')
-				$this->ffprobe = true;
 
 			$this->encoder = $str;
 
@@ -211,39 +208,6 @@
 			$crop = current($arr_output);
 
 			return $crop;
-
-		}
-
-		public function ffprobe() {
-
-			$cmd[] = 'ffprobe';
-
-			if($this->debug)
-				$cmd[] = "-loglevel 'verbose'";
-			elseif($this->verbose)
-				$cmd[] = "-loglevel 'info'";
-
-			if(!$this->use_pipe) {
-				if($this->disc_type == 'dvd')
-					$cmd[] = "-f 'dvdvideo'";
-				if($this->dvd_track && $this->disc_type == 'dvd')
-					$cmd[] = "-title '".$this->dvd_track."'";
-				if($this->disc_type == 'bluray')
-					$cmd[] = "-playlist '".$this->dvd_track."'";
-				if($this->start_chapter && $this->disc_type == 'dvd')
-					$cmd[] = "-chapter_start '".$this->start_chapter."'";
-				if($this->start_chapter && $this->disc_type == 'bluray')
-					$cmd[] = "-chapter '".$this->start_chapter."'";
-			}
-
-			$arg_input = escapeshellarg($this->input_filename);
-			if($this->disc_type == 'bluray')
-				$arg_input = "bluray:$arg_input";
-			$cmd[] = "-i $arg_input";
-
-			$str = implode(' ', $cmd);
-
-			return $str;
 
 		}
 
