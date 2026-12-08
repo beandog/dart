@@ -24,10 +24,6 @@
 		public $audio_tracks = array();
 		public $audio_streams = array();
 
-		// Subtitles
-		public $subtitle_tracks = array();
-		public $closed_captioning = false;
-
 		public function debug($bool = true) {
 			$this->debug = $this->verbose = boolval($bool);
 		}
