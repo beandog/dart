@@ -89,8 +89,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 		$container = 'm2ts';
 	}
 
-	$hardware = 'nvidia';
-
 	$ffmpeg_version = trim(shell_exec("ffmpeg -version | head -n 1 | cut -d ' ' -f 3"));
 
 	// Display the episode names
