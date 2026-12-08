@@ -360,9 +360,6 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 			if($opt_time)
 				$ffmpeg_command = "tout $ffmpeg_command";
 
-			if($opt_log_progress)
-				$ffmpeg_command .= " -progress /tmp/$episode_id.txt";
-
 			if($use_pipe)
 				$ffmpeg_command = "$bluray_copy_command 2> /dev/null | $ffmpeg_command";
 

@@ -246,9 +246,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	if($use_pipe)
 		$ffmpeg_command = "$dvd_copy_command | $ffmpeg_command";
 
-	if($opt_log_progress)
-		$ffmpeg_command .= " -progress /tmp/$episode_id.txt";
-
 	if($opt_time)
 		$ffmpeg_command = "tout $ffmpeg_command";
 

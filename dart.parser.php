@@ -50,12 +50,6 @@
 		'action' => 'StoreString',
 		'default' => '.',
 	));
-	$parser->addOption('opt_log_progress', array(
-		'long_name' => '--log-progress',
-		'description' => 'Log progress of ffmpeg encode',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_subtitles', array(
 		'long_name' => '--subtitles',
 		'description' => 'Copy subtitle streams',
