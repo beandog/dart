@@ -9,7 +9,6 @@
 		public $encoder = 'ffmpeg';
 		public $ffmpeg = false;
 		public $ffprobe = false;
-		public $ffplay = false;
 		public $use_pipe = false;
 		public $remux_video = false;
 		public $ffmpeg_opts = array();
@@ -64,8 +63,6 @@
 				$this->ffmpeg = true;
 			elseif($str == 'ffprobe')
 				$this->ffprobe = true;
-			elseif($str == 'ffplay')
-				$this->ffplay = true;
 
 			$this->encoder = $str;
 
@@ -259,7 +256,6 @@
 				$binary .= '.exe';
 
 			$ffmpeg = false;
-			$ffplay = false;
 
 			$use_pipe = $this->use_pipe;
 			$remux_video = $this->remux_video;
@@ -268,9 +264,6 @@
 				$ffmpeg = true;
 				$cmd[] = $binary;
 				$cmd[] = '-hide_banner';
-			} elseif($encoder == 'ffplay') {
-				$ffplay = true;
-				$cmd[] = $binary;
 			}
 
 			if($this->debug) {
@@ -286,13 +279,13 @@
 			if($this->genpts && $ffmpeg)
 				$cmd[] = "-fflags +genpts";
 
-			if($this->disc_type == 'dvd' && (($ffmpeg || $ffplay) && !$use_pipe))
+			if($this->disc_type == 'dvd' && (($ffmpeg) && !$use_pipe))
 				$cmd[] = "-f 'dvdvideo'";
 
 			if($this->input_opts)
 				$cmd[] = $this->input_opts;
 
-			if(($ffmpeg || $ffplay) && !$use_pipe) {
+			if($ffmpeg && !$use_pipe) {
 
 				if($this->disc_type == 'dvd' && $this->dvd_track)
 					$cmd[] = "-title '".$this->dvd_track."'";
@@ -332,9 +325,6 @@
 
 			if($this->output_filename == "-")
 				$cmd[] = "-f 'null'";
-
-			if($ffplay && $this->fullscreen)
-				$cmd[] = "-fs";
 
 			foreach($args as $key => $value) {
 				$arg_value = escapeshellarg($value);

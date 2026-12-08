@@ -111,7 +111,6 @@
 	// Prefix to bend!
 	if($opt_encode) {
 		$opt_copy = false;
-		$opt_ffplay = false;
 		$opt_ffprobe = false;
 		$opt_reumx = false;
 		$opt_skip_existing = true;
@@ -240,7 +239,7 @@
 		}
 	}
 
-	if(!count($devices) && ($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_backup || $opt_import || $opt_ffplay || $opt_ffprobe || $opt_remux))
+	if(!count($devices) && ($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_backup || $opt_import || $opt_ffprobe || $opt_remux))
 		$devices = $all_devices;
 
 	foreach($devices as $device) {
@@ -323,7 +322,7 @@
 		}
 
 		// Determine whether we are reading the device
-		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_ffplay || $opt_ffprobe || $opt_remux || $opt_rip_o_matic)
+		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_ffprobe || $opt_remux || $opt_rip_o_matic)
 			$access_device = true;
 
 		// echo "# access device: ".($access_device ? "true" : "false")."\n";

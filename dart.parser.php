@@ -129,12 +129,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('opt_ffplay', array(
-		'long_name' => '--ffplay',
-		'description' => 'Use ffplay to playback video directly',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_ffprobe', array(
 		'long_name' => '--ffprobe',
 		'description' => 'Use ffprobe to get DVD information',
@@ -179,7 +173,7 @@
 	));
 	$parser->addOption('arg_vf', array(
 		'long_name' => '--vf',
-		'description' => 'Add custom vf settings to ffmpeg / ffplay',
+		'description' => 'Add custom vf settings to ffmpeg',
 		'action' => 'StoreString',
 		'default' => '',
 	));
