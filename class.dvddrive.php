@@ -52,7 +52,6 @@
 			if($os == 'tux') {
 				return $this->load_tux_drive();
 			} elseif($os == 'wsl') {
-				// return $this->load_wsl_drive();
 				return true;
 			} else {
 				return false;
@@ -83,72 +82,6 @@
 				echo "* Drive status: $d_drive_status";
 
 			return $retval;
-
-		}
-
-		/**
-		 * Check if drive works and its status
-		 */
-		function load_wsl_drive() {
-
-			return true;
-
-			/*
-			global $ps1_dirname;
-
-			$arg_device = escapeshellarg($this->device);
-
-			$ps1_filename = $ps1_dirname."dvd_drive_status.ps1";
-
-			$os = os();
-
-			if($os == 'wsl')
-				$cmd = "powershell.exe -File '$ps1_filename' $arg_device";
-			elseif($os == 'windows')
-				$cmd = "powershell.exe -InputFormat none -File $ps1_filename $arg_device";
-
-			if($this->debug)
-				echo "* Running $cmd\n";
-
-			exec($cmd, $output, $retval);
-
-			if($retval)
-				return false;
-
-			$json = implode("\n", $output);
-
-			if($this->debug)
-				echo "$json\n";
-
-			if(!json_validate($json)) {
-				echo "* Could not parse output from $cmd\n";
-				return false;
-			}
-
-			$arr_json = json_decode($json, true);
-
-			$this->has_media = $arr_json['has_media'];
-
-			if($this->debug && $arr_json['has_media']) {
-				echo "* Device has media\n";
-				return true;
-			}
-
-			if($arr_json['has_media'])
-				return true;
-
-			if($this->debug && $arr_json['status'] == 'OK') {
-				echo "* Device status reports 'OK'\n";
-				return true;
-			} elseif($this->debug && $arr_json['status'] != 'OK') {
-				$d_drive_status = escapeshellarg($arr_json['status']);
-				echo "* Device status: $d_drive_status\n";
-				return false;
-			}
-
-			return false;
-
-			*/
 
 		}
 
