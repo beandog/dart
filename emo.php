@@ -72,7 +72,13 @@
 	));
 	$parser->addOption('opt_reencode', array(
 		'long_name' => '--reencode',
-		'description' => 'Rencode to mp4',
+		'description' => 'Reencode to mp4',
+		'action' => 'StoreTrue',
+		'default' => false,
+	));
+	$parser->addOption('opt_replace', array(
+		'long_name' => '--replace',
+		'description' => 'Reencode to mp4 and delete the original',
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
@@ -145,7 +151,13 @@
 	require_once 'models/series.php';
 	require_once 'models/episodes.php';
 
+	if($opt_replace)
+		$opt_reencode = true;
+
 foreach($filenames as $filename) {
+
+	if(!file_exists($filename))
+		continue;
 
 	$src_filename = $filename;
 
@@ -335,9 +347,16 @@ foreach($filenames as $filename) {
 				echo "$ffmpeg_encode_cmd\n";
 			}
 
+			$retval = -1;
 			if(!$opt_dry_run) {
 				$dart_status = 'reencode_episode';
-				passthru($ffmpeg_encode_cmd);
+				passthru($ffmpeg_encode_cmd, $retval);
+			}
+
+			if(!$opt_dry_run && $opt_replace && file_exists($mp4_filename) && filesize($mp4_filename) && $retval === 0) {
+				unlink($filename);
+				exec("/usr/local/bin/jack --link $mp4_filename");
+				exec("/usr/local/bin/jack --qa");
 			}
 
 			goto next_episode;
