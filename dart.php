@@ -89,10 +89,6 @@
 		$opt_time = true;
 	}
 
-	// Windows doesn't have 'tout' custom script
-	if($opt_time && $os == 'windows')
-		$opt_time = false;
-
 	// Backing up with MakeMKV, don't do any disc access
 	if($opt_makemkv) {
 
@@ -185,7 +181,7 @@
 
 		start:
 
-		if(($os == 'wsl' || $os == 'windows') && strlen($device) == 2 && $device[1] == ':')
+		if($os == 'wsl' && strlen($device) == 2 && $device[1] == ':')
 			$device[0] = strtoupper($device[0]);
 
 		$device_type = get_device_type($device);
@@ -278,7 +274,7 @@
 
 			$drive_status = $drive->get_status();
 
-			if(($os == 'tux' && $drive_status == 4) || (($os == 'wsl' || $os == 'windows') && $drive_status == 0)) {
+			if(($os == 'tux' && $drive_status == 4) || ($os == 'wsl' && $drive_status == 0)) {
 				$has_media = true;
 				goto drive_ready;
 			} else {
