@@ -53,11 +53,6 @@
 		public $chapter_filesize;
 		public $chapter_blocks;
 
-		// Bluray Metadata
-		public $bdinfo_titles;
-		public $hdmv_titles;
-		public $bdj_titles;
-
 		// All
 		public $playlist_info;
 
