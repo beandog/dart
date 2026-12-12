@@ -144,7 +144,7 @@
 		$megabytes = 0;
 
 		if($device_type == 'iso')
-			$bytes = filesize($dvd_filename);
+			$bytes = filesize($device);
 
 		if($device_type == 'device') {
 
