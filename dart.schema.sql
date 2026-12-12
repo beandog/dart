@@ -2,10 +2,10 @@
 -- PostgreSQL database dump
 --
 
-\restrict 4R2gPU9sq2yTAIw1LhuFAW9mSd2rf2cachfbjgqS6f42CAZJ7FPqx0HD934dAsX
+\restrict omMWgYzdHj7X9Y6DImLdWeSRMV9RAC64TfD42ayPtl79xxodceXa4nCAy7SU8Q6
 
--- Dumped from database version 18.6
--- Dumped by pg_dump version 18.6
+-- Dumped from database version 18.7
+-- Dumped by pg_dump version 18.7
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -101,9 +101,6 @@ CREATE TABLE public.blurays (
     id integer NOT NULL,
     dvd_id integer,
     disc_title character varying(255),
-    bdinfo_titles smallint,
-    hdmv_titles smallint,
-    bdj_titles smallint,
     udf_uuid character varying(16) DEFAULT ''::character varying NOT NULL,
     udf_blocksize smallint,
     udf_blocks integer,
@@ -1552,5 +1549,5 @@ ALTER TABLE ONLY public.tracks
 -- PostgreSQL database dump complete
 --
 
-\unrestrict 4R2gPU9sq2yTAIw1LhuFAW9mSd2rf2cachfbjgqS6f42CAZJ7FPqx0HD934dAsX
+\unrestrict omMWgYzdHj7X9Y6DImLdWeSRMV9RAC64TfD42ayPtl79xxodceXa4nCAy7SU8Q6
 
