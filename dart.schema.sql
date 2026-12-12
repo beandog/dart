@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict omMWgYzdHj7X9Y6DImLdWeSRMV9RAC64TfD42ayPtl79xxodceXa4nCAy7SU8Q6
+\restrict cjQAwVKWjJUO2ugLd0TuiPFuHUJeinZry4gWnMkO64xXxGPnb2uHyoO0rUhPMS5
 
 -- Dumped from database version 18.7
 -- Dumped by pg_dump version 18.7
@@ -850,52 +850,6 @@ ALTER SEQUENCE public.specs_id_seq OWNED BY public.specs.id;
 
 
 --
--- Name: subp; Type: TABLE; Schema: public; Owner: steve
---
-
-CREATE TABLE public.subp (
-    id integer NOT NULL,
-    track_id integer,
-    ix integer,
-    langcode character varying(255) DEFAULT ''::character varying NOT NULL,
-    streamid character varying(255) DEFAULT ''::character varying NOT NULL,
-    active smallint,
-    passthrough smallint,
-    format character varying(6) DEFAULT ''::character varying NOT NULL
-);
-
-
-ALTER TABLE public.subp OWNER TO steve;
-
---
--- Name: TABLE subp; Type: COMMENT; Schema: public; Owner: steve
---
-
-COMMENT ON TABLE public.subp IS 'Metadata';
-
-
---
--- Name: subp_id_seq; Type: SEQUENCE; Schema: public; Owner: steve
---
-
-CREATE SEQUENCE public.subp_id_seq
-    START WITH 1
-    INCREMENT BY 1
-    NO MINVALUE
-    NO MAXVALUE
-    CACHE 1;
-
-
-ALTER SEQUENCE public.subp_id_seq OWNER TO steve;
-
---
--- Name: subp_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: steve
---
-
-ALTER SEQUENCE public.subp_id_seq OWNED BY public.subp.id;
-
-
---
 -- Name: tracks; Type: TABLE; Schema: public; Owner: steve
 --
 
@@ -977,36 +931,6 @@ ALTER SEQUENCE public.tracks_id_seq OWNER TO steve;
 
 ALTER SEQUENCE public.tracks_id_seq OWNED BY public.tracks.id;
 
-
---
--- Name: view_episode_eng_subs; Type: VIEW; Schema: public; Owner: steve
---
-
-CREATE VIEW public.view_episode_eng_subs AS
- SELECT DISTINCT e.id AS episode_id,
-    s.nsix,
-    s.title AS series_title,
-    e.title AS episode_title,
-    e.part,
-    su.langcode,
-    t.id AS track_id,
-    t.ix AS track,
-    t.closed_captioning AS cc,
-    t.dvd_id,
-    s.collection_id,
-    s.id AS series_id
-   FROM (((((public.episodes e
-     JOIN public.tracks t ON ((t.id = e.track_id)))
-     JOIN public.dvds d ON ((t.dvd_id = d.id)))
-     JOIN public.series_dvds sd ON ((sd.dvd_id = d.id)))
-     JOIN public.series s ON ((s.id = sd.series_id)))
-     LEFT JOIN public.subp su ON ((su.track_id = t.id)))
-  WHERE ((((((su.langcode)::text = 'en'::text) OR ((su.langcode)::text = 'eng'::text)) AND (su.active = 1)) OR (t.closed_captioning = 1)) AND (((su.langcode)::text = 'en'::text) OR (su.langcode IS NULL)))
-  GROUP BY s.nsix, s.title, e.id, e.title, e.part, su.format, su.langcode, t.id, t.ix, t.closed_captioning, t.dvd_id, s.collection_id, s.id
-  ORDER BY s.title, t.dvd_id, e.id;
-
-
-ALTER VIEW public.view_episode_eng_subs OWNER TO steve;
 
 --
 -- Name: view_episodes; Type: VIEW; Schema: public; Owner: steve
@@ -1202,13 +1126,6 @@ ALTER TABLE ONLY public.specs ALTER COLUMN id SET DEFAULT nextval('public.specs_
 
 
 --
--- Name: subp id; Type: DEFAULT; Schema: public; Owner: steve
---
-
-ALTER TABLE ONLY public.subp ALTER COLUMN id SET DEFAULT nextval('public.subp_id_seq'::regclass);
-
-
---
 -- Name: tracks id; Type: DEFAULT; Schema: public; Owner: steve
 --
 
@@ -1398,16 +1315,6 @@ ALTER TABLE public.specs CLUSTER ON specs_pkey;
 
 
 --
--- Name: subp subp_pkey; Type: CONSTRAINT; Schema: public; Owner: steve
---
-
-ALTER TABLE ONLY public.subp
-    ADD CONSTRAINT subp_pkey PRIMARY KEY (id);
-
-ALTER TABLE public.subp CLUSTER ON subp_pkey;
-
-
---
 -- Name: tracks tracks_pkey; Type: CONSTRAINT; Schema: public; Owner: steve
 --
 
@@ -1530,14 +1437,6 @@ ALTER TABLE ONLY public.series
 
 
 --
--- Name: subp subp_track_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: steve
---
-
-ALTER TABLE ONLY public.subp
-    ADD CONSTRAINT subp_track_id_fkey FOREIGN KEY (track_id) REFERENCES public.tracks(id) ON DELETE CASCADE;
-
-
---
 -- Name: tracks tracks_dvd_id_fkey; Type: FK CONSTRAINT; Schema: public; Owner: steve
 --
 
@@ -1549,5 +1448,5 @@ ALTER TABLE ONLY public.tracks
 -- PostgreSQL database dump complete
 --
 
-\unrestrict omMWgYzdHj7X9Y6DImLdWeSRMV9RAC64TfD42ayPtl79xxodceXa4nCAy7SU8Q6
+\unrestrict cjQAwVKWjJUO2ugLd0TuiPFuHUJeinZry4gWnMkO64xXxGPnb2uHyoO0rUhPMS5
 
