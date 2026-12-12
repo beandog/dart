@@ -167,6 +167,7 @@
 				return true;
 
 			// Check if closed captioning is not flagged
+			/*
 			$sql = "SELECT COUNT(1) FROM tracks WHERE dvd_id = $dvd_id AND closed_captioning IS NULL;";
 			$count = $this->get_one($sql);
 
@@ -175,6 +176,7 @@
 
 			if($count)
 				return true;
+			*/
 
 			// Check if filesize is not set for tracks
 			$sql = "SELECT COUNT(1) FROM tracks t JOIN chapters c ON c.track_id = t.id WHERE t.dvd_id = $dvd_id AND (t.filesize IS NULL OR c.filesize IS NULL);";
