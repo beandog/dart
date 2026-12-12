@@ -3,7 +3,7 @@
 	/**
 	 * --import, --archive
 	 *
-	 * Import a new DVD into the database or check for missing metadata
+	 * Import a new DVD / Blu-ray into the database or check for missing metadata
 	 */
 
 	// Keep track of some numbers for debugging or displaying when metadata
@@ -47,26 +47,32 @@
 		$allow_import = false;
 
 	// Start import
-	if($access_device && $allow_import) {
+	if($disc_type == 'dvd' && $access_device && $allow_import) {
 
-		if(($new_dvd || $missing_dvd_metadata) && $disc_type == 'dvd')
+		if($new_dvd || $missing_dvd_metadata)
 			require 'dart.import.dvd.php';
 
-		if(($new_dvd || $missing_dvd_metadata || $missing_bluray_metadata) && $disc_type == 'bluray')
-			require 'dart.import.bluray.php';
-
-		if(($new_dvd || $missing_dvd_tracks_metadata) && $disc_type == 'dvd')
+		if($new_dvd || $missing_dvd_tracks_metadata)
 			require 'dart.import.dvd_tracks.php';
-
-		if(($new_dvd || $missing_dvd_tracks_metadata) && $disc_type == 'bluray')
-			require 'dart.import.bluray_playlists.php';
 
 		if($opt_import && $new_dvd)
 			echo "* New DVD imported! Yay! :D\n";
 
 	}
 
-	// Metadata meets spec v3.1: dvd_info database
+	if($disc_type == 'bluray' && $access_device && $allow_import) {
+
+		if($new_dvd || $missing_bluray_metadata)
+			require 'dart.import.bluray.php';
+
+		if($new_dvd || $missing_dvd_tracks_metadata)
+			require 'dart.import.bluray_playlists.php';
+
+		if($opt_import && $new_dvd)
+			echo "* New Blu-ray imported! Yay! :D\n";
+
+	}
+
 	if($missing_dvd_metadata || $missing_dvd_tracks_metadata) {
 
 		echo "[Import]\n";
