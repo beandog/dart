@@ -11,19 +11,21 @@
 
 	function get_device_type($device) {
 
-		$os = os();
+		$device = realpath($device);
 
-		if(($os == 'wsl') && $device[1] == ':')
-			return 'wsl';
-
-		if(dirname(realpath($device)) == '/dev')
-			return 'device';
-
-		if(is_dir(realpath($device)))
+		if(is_dir($device))
 			return 'directory';
+
+		if(dirname($device) == '/dev')
+			return 'device';
 
 		if(is_file($device) && filesize($device))
 			return 'iso';
+
+		$os = os();
+
+		if($os == 'wsl' && (strlen($device) >= 2) && ($device[1] == ':'))
+			return 'windows_drive';
 
 		return '';
 
