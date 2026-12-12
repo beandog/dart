@@ -55,8 +55,11 @@
 		if(($new_dvd || $missing_dvd_metadata || $missing_bluray_metadata) && $disc_type == 'bluray')
 			require 'dart.import.bluray.php';
 
-		if($new_dvd || $missing_dvd_tracks_metadata)
-			require 'dart.import.tracks.php';
+		if(($new_dvd || $missing_dvd_tracks_metadata) && $disc_type == 'dvd')
+			require 'dart.import.dvd_tracks.php';
+
+		if(($new_dvd || $missing_dvd_tracks_metadata) && $disc_type == 'bluray')
+			require 'dart.import.bluray_playlists.php';
 
 		if($opt_import && $new_dvd)
 			echo "* New DVD imported! Yay! :D\n";

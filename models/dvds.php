@@ -79,27 +79,32 @@
 			// Check for empty filesize
 			$sql = "SELECT filesize FROM dvds WHERE id = $dvd_id;";
 			$filesize = abs(intval($this->get_one($sql)));
-			if(!$filesize)
+			if(!$filesize) {
+				echo "* Missing metadata: filesize\n";
 				return true;
+			}
 
 			$sql = "SELECT * FROM blurays WHERE dvd_id = $dvd_id";
 			$row = $this->get_row($sql);
 
 			if(count($row) && $row['disc_title'] === null) {
-				if($verbose)
-					echo "* Missing 'disc_title'\n";
+				echo "* Missing metadata: 'disc_title'\n";
 				return true;
 			}
 
 			$sql = "SELECT title FROM dvds WHERE id = $dvd_id;";
 			$title = $this->get_one($sql);
-			if(!$title)
+			if(!$title) {
+				echo "* Missing metadata: disc title\n";
 				return true;
+			}
 
 			$sql = "SELECT blocks FROM tracks WHERE dvd_id = $dvd_id;";
 			$var = $this->get_one($sql);
-			if(is_null($var))
+			if(is_null($var)) {
+				echo "* Missing metadata: num. blocks\n";
 				return true;
+			}
 
 			return false;
 
