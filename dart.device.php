@@ -84,6 +84,11 @@
 
 	function udfinfo($device, $debug = false) {
 
+		if(!file_exists('/usr/bin/udfinfo')) {
+			echo "# !!! Missing 'udfinfo' binary\n";
+			exit 1;
+		}
+
 		if(get_device_type($device) != 'device')
 			return false;
 
