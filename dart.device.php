@@ -89,8 +89,7 @@
 			exit 1;
 		}
 
-		if(get_device_type($device) != 'device')
-			return false;
+		$device = realpath($device);
 
 		$arg_device = escapeshellarg($device);
 
