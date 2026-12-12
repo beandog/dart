@@ -103,81 +103,11 @@
 
 		}
 
-		public function has_closed_captioning() {
-
-			$sql = "SELECT closed_captioning FROM tracks WHERE id = {$this->id};";
-			$var = $this->get_one($sql);
-			if($var)
-				return true;
-			else
-				return false;
-
-		}
-
-		public function get_num_subp_tracks($lang = '') {
-
-			$lang = $this->quote($lang);
-
-			$sql = "SELECT COUNT(1) FROM subp WHERE track_id = {$this->id}";
-			if(strlen($lang) == 2)
-				$sql .= " AND langcode = $lang";
-
-			$sql .= ";";
-			$var = $this->get_one($sql);
-			return $var;
-
-		}
-
-		public function get_num_active_subp_tracks($lang = '') {
-
-			$lang = $this->quote($lang);
-
-			$sql = "SELECT COUNT(1) FROM subp WHERE track_id = {$this->id} AND active = 1";
-			if(strlen($lang) == 2)
-				$sql .= " AND langcode = $lang";
-
-			$sql .= ";";
-			$var = $this->get_one($sql);
-			return $var;
-
-		}
-
-		public function get_first_english_subp() {
-
-			$sql = "SELECT ix FROM subp WHERE track_id = {$this->id} AND (langcode = 'en' OR langcode = 'eng') AND active = 1 ORDER BY ix LIMIT 1;";
-
-			$var = $this->get_one($sql);
-
-			return $var;
-
-		}
-
 		public function get_num_chapters() {
 
 			$sql = "SELECT COUNT(1) FROM chapters WHERE track_id = {$this->id};";
 			$var = $this->get_one($sql);
 			return $var;
-
-		}
-
-		/**
-		 * Find out what subtitle type there is, prioritizing:
-		 * - Any English vobsub active track
-		 * - Only one vobsub active track
-		 * - Closed captioning
-		 */
-		function get_subtitle_type() {
-
-			if($this->get_num_active_subp_tracks('en'))
-				return 'vobsub';
-
-			if($this->get_num_active_subp_tracks() == 1)
-				return 'vobsub';
-
-			if($this->has_closed_captioning())
-				return 'cc';
-
-			return '';
 
 		}
 

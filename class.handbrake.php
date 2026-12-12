@@ -27,10 +27,6 @@
 		public $starting_chapter;
 		public $ending_chapter;
 
-		// Subtitles
-		public $closed_captioning = false;
-		public $closed_captioning_ix = null;
-
 		function debug($bool = true) {
 			$this->debug = $this->verbose = boolval($bool);
 		}
@@ -285,22 +281,6 @@
 
 			}
 
-			// Sample source strings:
-			// Closed Captions (iso639-2: eng) (Text)(CC)
-			// Closed Caption [CC608]
-			// Avoid false positives: "English (Closed Caption) (iso639-2: eng) (Bitmap)(VOBSUB)"
-			// I have seen *one* DVD where the language is und for the CC, the rest
-			// all being eng. I'm not going to scan for language. :)
-
-			// In 1.9.2 there are these two possibilities:
-			// English Closed Caption (4:3) [VOBSUB]
-			// English, Closed Caption [CC608]
-
-			$closed_captioning = preg_grep("/.*Closed Caption(\s.*CC608|s?.*Text.*CC*)/", $arr);
-
-			if(count($closed_captioning)) {
-				$this->closed_captioning = true;
-			}
 
 			$this->scan_complete = true;
 
@@ -323,33 +303,6 @@
 				$this->scan();
 
 			foreach($this->dvd['streams']['audio'] as $arr) {
-
-				$hb_stream_id = substr($arr['id'], 0, 4);;
-
-				if($hb_stream_id == $dvd_stream_id)
-					return true;
-
-			}
-
-			return false;
-
-		}
-
-		/**
-		 * Scan all the subtitles to see if it has one matching the
-		 * argument.
-		 *
-		 * Example stream id: '0x20' for first subp stream id
-		 *
-		 * @param string DVD stream id
-		 * @return boolean
-		 */
-		public function dvd_has_subtitle_stream_id($dvd_stream_id) {
-
-			if(!$this->scan_complete)
-				$this->scan();
-
-			foreach($this->dvd['streams']['subtitle'] as $arr) {
 
 				$hb_stream_id = substr($arr['id'], 0, 4);;
 

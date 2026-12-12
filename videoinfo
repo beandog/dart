@@ -20,13 +20,6 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
-	$parser->addOption('opt_scodec', array(
-		'short_name' => '-s',
-		'long_name' => '--scodec',
-		'description' => 'Display subtitles codecs',
-		'action' => 'StoreTrue',
-		'default' => false,
-	));
 	$parser->addOption('opt_duration', array(
 		'short_name' => '-l',
 		'long_name' => '--length',

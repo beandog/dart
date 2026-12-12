@@ -11,7 +11,6 @@
 	require_once 'models/series.php';
 	require_once 'models/tracks.php';
 	require_once 'models/audio.php';
-	require_once 'models/subp.php';
 	require_once 'models/chapters.php';
 
 	require_once 'Console/CommandLine.php';

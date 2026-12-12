@@ -127,7 +127,7 @@
 				return true;
 
 			// Check if any of the tracks are missing an active flag
-			$sql = "SELECT COUNT(1) FROM tracks t JOIN dvds d ON d.id = t.dvd_id JOIN audio a ON a.track_id = t.id JOIN subp s ON s.track_id = t.id WHERE d.id = $dvd_id AND (s.active IS NULL OR a.active IS NULL OR closed_captioning IS NULL);";
+			$sql = "SELECT COUNT(1) FROM tracks t JOIN dvds d ON d.id = t.dvd_id JOIN audio a ON a.track_id = t.id WHERE d.id = $dvd_id AND a.active IS NULL;";
 			$count = $this->get_one($sql);
 
 			if($verbose && $count)
@@ -146,27 +146,8 @@
 			if($count)
 				return true;
 
-			// Check if any subtitle tracks have not been tracked as active or not
-			$sql = "SELECT COUNT(1) FROM subp s JOIN tracks t ON s.track_id = t.id WHERE t.dvd_id = $dvd_id AND active IS NULL;";
-			$count = $this->get_one($sql);
-
-			if($verbose && $count)
-				echo "* DVD $dvd_id has $count subtitle tracks not marked as active or not\n";
-
 			if($count)
 				return true;
-
-			// Check if closed captioning is not flagged
-			/*
-			$sql = "SELECT COUNT(1) FROM tracks WHERE dvd_id = $dvd_id AND closed_captioning IS NULL;";
-			$count = $this->get_one($sql);
-
-			if($verbose && $count)
-				echo "* DVD $dvd_id has $count tracks where closed captioning is not flagged\n";
-
-			if($count)
-				return true;
-			*/
 
 			// Check if filesize is not set for tracks
 			$sql = "SELECT COUNT(1) FROM tracks t JOIN chapters c ON c.track_id = t.id WHERE t.dvd_id = $dvd_id AND (t.filesize IS NULL OR c.filesize IS NULL);";
@@ -244,24 +225,6 @@
 			if($count) {
 				if($verbose)
 					echo "* Audio tracks missing stream id\n";
-				return true;
-			}
-
-			// Check if any subtitles are missing language
-			$sql = "SELECT COUNT(1) FROM subp s JOIN tracks t ON s.track_id = t.id WHERE t.dvd_id = $dvd_id AND langcode = '';";
-			$count = $this->get_one($sql);
-			if($count) {
-				if($verbose)
-					echo "* Subtitles missing language\n";
-				return true;
-			}
-
-			// Check if any subtitles are missing stream id
-			$sql = "SELECT COUNT(1) FROM subp s JOIN tracks t ON s.track_id = t.id WHERE t.dvd_id = $dvd_id AND streamid = '';";
-			$count = $this->get_one($sql);
-			if($count) {
-				if($verbose)
-					echo "* Subtitles missing stream id\n";
 				return true;
 			}
 
