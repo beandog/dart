@@ -27,7 +27,7 @@
 
 		// Check a DVD record to see if it is missing
 		// metadata somewhere.
-		public function dvd_missing_metadata($debug = false) {
+		public function dvd_missing_metadata($verbose = false) {
 
 			$dvd_id = $this->id;
 
@@ -35,7 +35,7 @@
 			$sql = "SELECT title FROM dvds WHERE id = $dvd_id;";
 			$title = $this->get_one($sql);
 
-			if($debug && !$title)
+			if($verbose && !$title)
 				echo "* DVD $dvd_id disc title IS NULL\n";
 
 			if(!$title)
@@ -50,7 +50,7 @@
 			$sql = "SELECT COUNT(1) FROM dvds WHERE id = $dvd_id AND bluray = 0 AND side IS NULL;";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id side IS NULL\n";
 
 			if($count)
@@ -59,7 +59,7 @@
 			$sql = "SELECT COUNT(1) FROM dvds WHERE id = $dvd_id AND region IS NULL;";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD region is unset\n";
 
 			if($count)
@@ -70,9 +70,9 @@
 		}
 
 		// Check for missing data on a Blu-ray found on the disc
-		public function missing_bluray_metadata($debug = false) {
+		public function missing_bluray_metadata($verbose = false) {
 
-			$debug = false;
+			$verbose = false;
 
 			$dvd_id = $this->id;
 
@@ -86,7 +86,7 @@
 			$row = $this->get_row($sql);
 
 			if(count($row) && $row['disc_title'] === null) {
-				if($debug)
+				if($verbose)
 					echo "* Missing 'disc_title'\n";
 				return true;
 			}
@@ -122,7 +122,7 @@
 
 		// Check if any of the tracks on the DVD are missing metadata, regardless
 		// of spec.
-		public function dvd_tracks_missing_metadata($debug = false) {
+		public function dvd_tracks_missing_metadata($verbose = false) {
 
 			$dvd_id = $this->id;
 
@@ -130,7 +130,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks WHERE dvd_id = $dvd_id;";
 			$count = $this->get_one($sql);
 
-			if($debug && !$count)
+			if($verbose && !$count)
 				echo "* DVD $dvd_id has no tracks in database\n";
 
 			if(!$count)
@@ -140,7 +140,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks t JOIN dvds d ON d.id = t.dvd_id JOIN audio a ON a.track_id = t.id JOIN subp s ON s.track_id = t.id WHERE d.id = $dvd_id AND (s.active IS NULL OR a.active IS NULL OR closed_captioning IS NULL);";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id has $count tracks missing an active flag\n";
 
 			if($count)
@@ -150,7 +150,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks WHERE dvd_id = $dvd_id AND audio_ix IS NULL;";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id has $count audio tracks that haven't been set\n";
 
 			if($count)
@@ -160,7 +160,7 @@
 			$sql = "SELECT COUNT(1) FROM subp s JOIN tracks t ON s.track_id = t.id WHERE t.dvd_id = $dvd_id AND active IS NULL;";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id has $count subtitle tracks not marked as active or not\n";
 
 			if($count)
@@ -170,7 +170,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks WHERE dvd_id = $dvd_id AND closed_captioning IS NULL;";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id has $count tracks where closed captioning is not flagged\n";
 
 			if($count)
@@ -180,7 +180,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks t JOIN chapters c ON c.track_id = t.id WHERE t.dvd_id = $dvd_id AND (t.filesize IS NULL OR c.filesize IS NULL);";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id has $count tracks or chapters with unset filesize\n";
 
 			if($count)
@@ -190,7 +190,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks t WHERE dvd_id = $dvd_id AND blocks IS NULL AND vts IS NULL;";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id has $count tracks missing blocks\n";
 
 			if($count)
@@ -200,13 +200,13 @@
 			$sql = "SELECT COUNT(1) FROM chapters c JOIN tracks t ON c.track_id = t.id WHERE t.dvd_id = $dvd_id AND c.blocks IS NULL;";
 			$count = $this->get_one($sql);
 
-			if($debug && $count)
+			if($verbose && $count)
 				echo "* DVD $dvd_id has $count chapters that are missing blocks\n";
 
 			if($count)
 				return true;
 
-			if($debug)
+			if($verbose)
 				echo "* DVD $dvd_id has no missing tracks metadata :)\n";
 
 			return false;
@@ -215,7 +215,7 @@
 
 		// Check if any of the tracks on the BD are missing metadata, regardless
 		// of spec.
-		public function bluray_playlists_missing_metadata($debug = true) {
+		public function bluray_playlists_missing_metadata($verbose = true) {
 
 			$dvd_id = $this->id;
 
@@ -223,7 +223,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks WHERE dvd_id = $dvd_id;";
 			$count = $this->get_one($sql);
 			if(!$count) {
-				if($debug)
+				if($verbose)
 					echo "* Zero playlists\n";
 				return true;
 			}
@@ -232,7 +232,7 @@
 			$sql = "SELECT COUNT(1) FROM audio a JOIN tracks t ON a.track_id = t.id WHERE t.dvd_id = $dvd_id;";
 			$count = $this->get_one($sql);
 			if(!$count) {
-				if($debug)
+				if($verbose)
 					echo "* Zero audio tracks\n";
 				return true;
 			}
@@ -241,7 +241,7 @@
 			$sql = "SELECT COUNT(1) FROM audio a JOIN tracks t ON a.track_id = t.id WHERE t.dvd_id = $dvd_id AND langcode = '';";
 			$count = $this->get_one($sql);
 			if($count) {
-				if($debug)
+				if($verbose)
 					echo "* Audio tracks missing language\n";
 				return true;
 			}
@@ -250,7 +250,7 @@
 			$sql = "SELECT COUNT(1) FROM audio a JOIN tracks t ON a.track_id = t.id WHERE t.dvd_id = $dvd_id AND streamid = '';";
 			$count = $this->get_one($sql);
 			if($count) {
-				if($debug)
+				if($verbose)
 					echo "* Audio tracks missing stream id\n";
 				return true;
 			}
@@ -259,7 +259,7 @@
 			$sql = "SELECT COUNT(1) FROM subp s JOIN tracks t ON s.track_id = t.id WHERE t.dvd_id = $dvd_id AND langcode = '';";
 			$count = $this->get_one($sql);
 			if($count) {
-				if($debug)
+				if($verbose)
 					echo "* Subtitles missing language\n";
 				return true;
 			}
@@ -268,7 +268,7 @@
 			$sql = "SELECT COUNT(1) FROM subp s JOIN tracks t ON s.track_id = t.id WHERE t.dvd_id = $dvd_id AND streamid = '';";
 			$count = $this->get_one($sql);
 			if($count) {
-				if($debug)
+				if($verbose)
 					echo "* Subtitles missing stream id\n";
 				return true;
 			}
@@ -277,7 +277,7 @@
 			$sql = "SELECT COUNT(1) FROM chapters c JOIN tracks t ON c.track_id = t.id WHERE t.dvd_id = $dvd_id;";
 			$count = $this->get_one($sql);
 			if(!$count) {
-				if($debug)
+				if($verbose)
 					echo "* Zero chapters\n";
 				return true;
 			}
@@ -286,7 +286,7 @@
 			$sql = "SELECT COUNT(1) FROM chapters c JOIN tracks t ON c.track_id = t.id WHERE t.dvd_id = $dvd_id AND c.filesize IS NULL;";
 			$count = $this->get_one($sql);
 			if($count) {
-				if($debug)
+				if($verbose)
 					echo "* Chapters missing filesize\n";
 				return true;
 			}
@@ -295,7 +295,7 @@
 			$sql = "SELECT COUNT(1) FROM tracks t WHERE dvd_id = $dvd_id AND blocks IS NULL;";
 			$count = $this->get_one($sql);
 			if($count) {
-				if($debug)
+				if($verbose)
 					echo "* Playlists are missing blocks\n";
 				return true;
 			}
@@ -304,7 +304,7 @@
 			$sql = "SELECT COUNT(1) FROM chapters c JOIN tracks t ON c.track_id = t.id WHERE t.dvd_id = $dvd_id AND c.blocks IS NULL;";
 			$count = $this->get_one($sql);
 			if($count) {
-				if($debug)
+				if($verbose)
 					echo "* Chapters are missing blocks\n";
 				return true;
 			}
@@ -313,7 +313,7 @@
 			$sql = "SELECT MAX(filesize) FROM tracks WHERE dvd_id = $dvd_id;";
 			$filesize = $this->get_one($sql);
 			if(ceil($filesize / 1048576) == 1) {
-				if($debug)
+				if($verbose)
 					echo "* Filesize for tracks is using old format\n";
 				return true;
 			}
