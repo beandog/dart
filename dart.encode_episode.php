@@ -42,9 +42,6 @@ if($opt_encode || $opt_copy) {
 		echo "* Target: $arg_filename\n";
 	}
 
-	$logfile = "/tmp/".basename($filename).".log";
-	$arg_logfile = escapeshellarg($logfile);
-
 	$encode_command = '';
 
 	if($dvd_encoder == 'ffmpeg') {
@@ -62,7 +59,7 @@ if($opt_encode || $opt_copy) {
 	//	echo "# $encode_command\n";
 
 	if($dvd_encoder == 'handbrake' && !$verbose)
-		$encode_command .= " 2> $arg_logfile";
+		$encode_command .= ' 2> /dev/null';
 
 	$retval = -1;
 	if($encode_command)
@@ -72,10 +69,10 @@ if($opt_encode || $opt_copy) {
 
 		$arg_filename = escapeshellarg($filename);
 		echo "* Encode failed, removing $arg_filename\n";
-		if(!$verbose)
-			echo "* See encode log at $arg_logfile\n";
 		if(file_exists($filename))
 			unlink($filename);
+		file_put_contents('encode_log', $encode_command, FILE_APPEND);
+			echo "* See 'encode_log' for command\n";
 
 		goto next_episode;
 
