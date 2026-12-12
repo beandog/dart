@@ -98,64 +98,115 @@
 
 		/** Hardware **/
 
+		// Scan device to get information, and use helper files if they exist
 		private function bluray_json() {
 
-			$arg_device = escapeshellarg($this->device);
+			$realpath = realpath($this->device);
 
-			// Get bluray_id
-			$cmd = "bluray_id $arg_device";
+			$bluray_json = '';
+			$bluray_json_filename = "$realpath/BLURAY_JSON";
+			$bluray_md5 = '';
+			$bluray_md5_filename = "$realpath/BLURAY_MD5SUM";
 
-			if($this->debug)
-				echo "* Executing: $cmd\n";
-			else
-				$cmd .= " 2> /dev/null";
+			// Check if it has the JSON already created
+			if(is_dir($realpath)) {
 
-			$output = array();
+				if(file_exists($bluray_json_filename)) {
+					echo "* Using $bluray_json_filename\n";
+					$bluray_json_str = file_get_contents($bluray_json_filename);
+					$bluray_json_str = trim($bluray_json_str);
+					$bluray_json = json_decode($bluray_json_str, true);
+				}
 
-			exec($cmd, $output, $retval);
+				if(file_exists($bluray_md5_filename)) {
+					echo "* Using $bluray_md5_filename\n";
+					$bluray_md5 = file_get_contents($bluray_md5_filename);
+					$bluray_md5 = trim($bluray_md5);
+				}
 
-			if($retval !== 0 || !count($output)) {
-				echo "* bluray_id FAILED\n";
-				return false;
 			}
 
-			$dvdread_id = trim(current($output));
+			if(!$bluray_md5) {
 
-			if(!strlen($dvdread_id)) {
-				echo "* bluray_id $arg_device FAILED\n";
-				return false;
+				$arg_device = escapeshellarg($this->device);
+
+				// Get bluray_id
+				$cmd = "bluray_id $arg_device";
+
+				if($this->debug)
+					echo "* Executing: $cmd\n";
+				else
+					$cmd .= " 2> /dev/null";
+
+				$output = array();
+
+				exec($cmd, $output, $retval);
+
+				if($retval !== 0 || !count($output)) {
+					echo "* bluray_id FAILED\n";
+					return false;
+				}
+
+				$bluray_md5 = current($output);
+				$bluray_md5 = trim($bluray_md5);
+
+				if(!strlen($bluray_md5)) {
+					echo "* bluray_id $arg_device FAILED\n";
+					return false;
+				}
+
 			}
 
-			$this->dvdread_id = $dvdread_id;
+			// Create an MD5SUM file for faster lookup
+			if(is_dir($realpath) && !file_exists($bluray_md5_filename)) {
+				echo "* Creating $bluray_md5_filename\n";
+				file_put_contents($bluray_md5_filename, $bluray_md5);
+			}
+
+			$this->dvdread_id = $bluray_md5;
 
 			// Get bluray_json
-			$cmd = "bluray_info --json $arg_device";
+			if($bluray_json) {
 
-			if($this->debug)
-				echo "* Executing: $cmd\n";
-			else
-				$cmd .= " 2> /dev/null";
+				$this->dvd_info = $bluray_json;
+				$this->dvd_info['dvdread_id'] = $bluray_md5;
 
-			$output = array();
+			} else {
 
-			exec($cmd, $output, $retval);
+				$cmd = "bluray_info --json $arg_device";
 
-			if($retval !== 0 || !count($output)) {
-				echo "* bluray_info(): FAILED\n";
-				return false;
+				if($this->debug)
+					echo "* Executing: $cmd\n";
+				else
+					$cmd .= " 2> /dev/null";
+
+				$output = array();
+
+				exec($cmd, $output, $retval);
+
+				if($retval !== 0 || !count($output)) {
+					echo '* bluray_info(): FAILED\n';
+					return false;
+				}
+
+				$bluray_json_str = implode(' ', $output);
+
+				// Create an assoc. array
+				$bluray_json = json_decode($bluray_json_str, true);
+
+				// Create a JSON file for faster lookup
+				$bluray_json_filename = "$realpath/BLURAY_JSON";
+				if(is_dir($realpath) && !file_exists($bluray_json_filename)) {
+					echo "* Creating $bluray_json_filename\n";
+					$bluray_json_str = json_encode($bluray_json, JSON_PRETTY_PRINT);
+					file_put_contents($bluray_json_filename, $bluray_json_str);
+				}
+
+				$this->dvd_info = $bluray_json;
+
 			}
 
-			$str = implode(" ", $output);
-
-			// Create an assoc. array
-			$json = json_decode($str, true);
-
-			if(is_null($json)) {
-				echo "* bluray_info(): json_decode() FAILED\n";
-				return false;
-			}
-
-			$this->dvd_info = $json;
+			$this->dvd_info['dvdread_id'] = $bluray_md5;
 
 			// Legacy metadata
 			// $this->disc_id = strtolower($this->dvd_info['bluray']['disc id']);
