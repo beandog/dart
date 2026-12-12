@@ -57,29 +57,6 @@
 			$blurays_model->disc_title = $dvd->disc_name;
 		}
 
-		// Legacy metadata
-		/*
-		if($access_device && $blurays_model->disc_id != $dvd->disc_id) {
-			echo "* AACs ID: ".$dvd->disc_id."\n";
-			$blurays_model->disc_id = $dvd->disc_id;
-		}
-		*/
-
-		if(is_null($blurays_model->bdinfo_titles)) {
-			echo "* BD Info Titles: ".$dvd->bdinfo_titles."\n";
-			$blurays_model->bdinfo_titles = $dvd->bdinfo_titles;
-		}
-
-		if(is_null($blurays_model->hdmv_titles)) {
-			echo "* HDMV Titles: ".$dvd->hdmv_titles."\n";
-			$blurays_model->hdmv_titles = $dvd->hdmv_titles;
-		}
-
-		if(is_null($blurays_model->bdj_titles)) {
-			echo "* BDJ Titles: ".$dvd->bdj_titles."\n";
-			$blurays_model->bdj_titles = $dvd->bdj_titles;
-		}
-
 		$dvd_filesize = disc_filesize($device, $debug);
 		if($access_device && $dvds_model->filesize != $dvd_filesize) {
 			echo "* Filesize: $dvd_filesize\n";
