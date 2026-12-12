@@ -86,7 +86,7 @@
 
 		if(!file_exists('/usr/bin/udfinfo')) {
 			echo "# !!! Missing 'udfinfo' binary\n";
-			exit 1;
+			exit(1);
 		}
 
 		$device = realpath($device);
