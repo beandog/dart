@@ -27,6 +27,9 @@
 			if($this->debug)
 				echo "> DVD->__get($variable)\n";
 
+			if($variable == 'dvd_info')
+				return $this->dvd_info;
+
 			$variable = str_replace('_', ' ', $variable);
 
 			if(array_key_exists($variable, $this->dvd_info['dvd']))
