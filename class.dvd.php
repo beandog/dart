@@ -9,6 +9,8 @@
 			if($debug) {
 				echo "> DVD->__construct()\n";
 				$this->debug = true;
+			} else {
+				$this->debug = false;
 			}
 
 			$this->dvd_info = $this->get_dvd_info($device, $debug);
