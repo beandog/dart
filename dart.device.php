@@ -9,25 +9,43 @@
 
 	}
 
-	function get_device_type($device) {
-
-		$device = realpath($device);
-
-		if(is_dir($device))
-			return 'directory';
-
-		if(dirname($device) == '/dev')
-			return 'device';
-
-		if(is_file($device) && filesize($device))
-			return 'iso';
+	function get_default_device_type() {
 
 		$os = os();
 
-		if($os == 'wsl' && (strlen($device) >= 2) && ($device[1] == ':'))
-			return 'windows_drive';
+		if($os == 'wsl')
+			return '/mnt/d';
 
-		return '';
+		return 'tux';
+
+	}
+
+	function get_device_type($device, $debug = false) {
+
+		$os = os();
+
+		$device_type = '';
+
+		if(is_dir($device))
+			$device_type = 'directory';
+		elseif(is_file($device) && filesize($device))
+			$device_type == 'iso';
+
+		if($os == 'tux' && is_dir($device) && $dirname($device) == '/dev')
+			$device_type = 'device';
+		}
+
+		if($os == 'wsl') {
+			if(is_dir($device) && dirname($device) == '/mnt')
+				$device_type = 'wsl_mount';
+			elseif(substr(strtoupper($device), 0, 2) == 'D:' || substr(strtoupper($device), 0, 2) == 'E:')
+				$device_type = 'windows_drive';
+		}
+
+		if($debug)
+			fprintf(STDERR, "> device_type: '$device_type'\n");
+
+		return $device_type;
 
 	}
 
@@ -40,7 +58,7 @@
 		if(!$device_type)
 			return '';
 
-		if($device_type == 'wsl') {
+		if($device_type == 'windows_drive') {
 
 			$device = $device[0];
 
@@ -136,18 +154,37 @@
 
 		$device_type = get_device_type($device);
 
-		// FIXME Windows
-		if($device_type == 'wsl')
-			return 0;
-
 		if(!$device_type)
-			return 0;
-
-		if(!file_exists($device))
 			return 0;
 
 		$bytes = 0;
 		$megabytes = 0;
+
+		if($device_type == 'windows_drive' || $device_type == 'wsl_mount') {
+
+			$bytes = 0;
+
+			if($device == '/mnt/d')
+				$device = 'D:';
+			elseif($device == '/mnt/e')
+				$device = 'E:';
+
+			$device = strtoupper($device[0]).":";
+
+			$cmd = "pwsh.exe -NoProfile -Command \"Get-CimInstance Win32_LogicalDisk -Filter DriveType=5 | Select-Object Name, VolumeName, VolumeSerialNumber, FileSystem, Size | ConvertTo-Json\"";
+
+			$str_json = shell_exec($cmd);
+
+			$arr_drive_info = json_decode($str_json, true);
+
+			foreach($arr_drive_info as $arr) {
+				if($arr['Name'] == $device) {
+					$bytes = $arr['Size'];
+					break;
+				}
+			}
+
+		}
 
 		if($device_type == 'iso')
 			$bytes = filesize($device);
