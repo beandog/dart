@@ -29,7 +29,7 @@
 
 			$arg_device = escapeshellarg($device);
 
-			if($device_type == 'wsl')
+			if($device_type == 'windows_drive' || $device_type == 'wsl_mount')
 				return true;
 
 			if($device_type == 'device' && file_exists($device))
