@@ -11,9 +11,6 @@
 		if(!count($dvd_episodes))
 			echo "* No episodes\n";
 
-		if($dvds_model->has_max_tracks())
-			echo "* Bugs: has 99 tracks\n";
-
 		// Display the episode names
 		foreach($dvd_episodes as $episode_id) {
 			$episodes_model = new Episodes_Model($episode_id);
