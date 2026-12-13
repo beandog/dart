@@ -9,17 +9,6 @@
 
 	}
 
-	function get_default_device_type() {
-
-		$os = os();
-
-		if($os == 'wsl')
-			return '/mnt/d';
-
-		return 'tux';
-
-	}
-
 	function get_device_type($device, $debug = false) {
 
 		$os = os();
@@ -33,7 +22,6 @@
 
 		if($os == 'tux' && is_dir($device) && $dirname($device) == '/dev')
 			$device_type = 'device';
-		}
 
 		if($os == 'wsl') {
 			if(is_dir($device) && dirname($device) == '/mnt')
