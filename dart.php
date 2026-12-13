@@ -327,9 +327,8 @@ exit(1);
 
 					$series_title = $series_model->get_title();
 
-					if(!($opt_encode || $opt_encode_info)) {
+					if(!($opt_encode || $opt_encode_info))
 						echo "* $disc_name ID:\t$dvds_model_id\n";
-					}
 
 					$series_dvds_model = new Series_Dvds_Model;
 					$series_dvds_model->load_dvdread_id($dvdread_id);
@@ -350,9 +349,11 @@ exit(1);
 					if($d_series_info)
 						$d_series_info = "($d_series_info)";
 
-					if(!($opt_encode || $opt_encode_info)) {
+					if(!($opt_encode || $opt_encode_info))
 						echo "* Series:\t$series_title $d_series_info\n";
-					}
+
+					if($verbose)
+						echo "# DLNA:\t\thttp://dlna/index.php/dvds/episodes/$dvds_model_id\n";
 
 				}
 
