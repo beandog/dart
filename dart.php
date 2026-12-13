@@ -124,8 +124,8 @@
 
 			if($disc_type == 'dvd') {
 
-				$dvd = new DVD($device);
-				if(is_null($dvd->dvd_info))
+				$dvd = new DVD($device, $debug);
+				if(!$dvd->opened)
 					continue;
 
 				$dvdread_id = $dvd->dvdread_id;
@@ -293,7 +293,8 @@
 			}
 
 			if(!$dvd->opened) {
-				echo "* Opening $arg_device FAILED\n";
+				echo "* Opening $device FAILED\n";
+exit(1);
 				goto next_device;
 			}
 
