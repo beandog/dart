@@ -1,19 +1,20 @@
 #!/usr/bin/env php
 <?php
 
+	require_once 'config.local.php';
 	require_once 'dart.device.php';
+	require_once 'dart.parser.php';
+
 	$os = os();
 
-	// Defaults
-	if($os == 'tux')
-		$all_devices = array('/dev/sr0');
-	elseif($os == 'wsl') {
-		$all_devices = array('D:\\');
+	if(!count($devices)) {
+		if($os == 'tux')
+			$devices = array('/dev/sr0');
+		elseif($os == 'wsl')
+			$devices = array('/mnt/d');
 	}
-	$dart_status = '';
 
-	// Overrides to defaults
-	require_once 'config.local.php';
+	$dart_status = '';
 
 	require_once 'dart.pcntl.php';
 	require_once 'dart.episode_functions.php';
@@ -37,7 +38,6 @@
 	require_once 'models/audio.php';
 	require_once 'models/chapters.php';
 
-	require_once 'dart.parser.php';
 
 	/** Start everything **/
 
@@ -96,9 +96,6 @@
 			exit;
 		}
 
-		if(!count($devices))
-			$devices = $all_devices;
-
 		$dvds_model_id = null;
 
 		foreach($devices as $device)
@@ -115,9 +112,6 @@
 
 		$dvds_model = new Dvds_Model;
 		$series_dvds_model = new Series_Dvds_Model;
-
-		if(!count($devices))
-			$devices = $all_devices;
 
 		foreach($devices as $device) {
 
@@ -173,24 +167,14 @@
 
 	}
 
-	if(!count($devices) && ($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_backup || $opt_import))
-		$devices = $all_devices;
-
 	foreach($devices as $device) {
 
 		start:
 
-		if($os == 'wsl' && strlen($device) == 2 && $device[1] == ':')
-			$device[0] = strtoupper($device[0]);
+		$device_type = get_device_type($device, $debug);
 
-		$device_type = get_device_type($device);
-
-		$arg_device = escapeshellarg($device);
-
-		if($debug) {
+		if($verbose)
 			echo "[Initialization]\n";
-			echo "* Device: $arg_device\n";
-		}
 
 		clearstatcache();
 
@@ -225,32 +209,26 @@
 		// Does the device tray have media
 		$has_media = false;
 
-		// Assume media is a DVD
-		$disc_type = 'dvd';
-		$disc_name = 'DVD';
-
 		// Check if source filename is a block device or not
 		$device_is_hardware = false;
 		$device_is_iso = false;
-		if($device_type == 'device') {
+		if($device_type == 'device' || $device_type == 'windows_drive') {
 			$device_is_hardware = true;
 		} elseif($device_type == 'iso') {
 			$device_is_iso = true;
-		} elseif($device_type == 'wsl') {
-			$device_is_hardware = true;
 		}
 
 		if($debug) {
 
-			echo "# device: ".realpath($device)."\n";
-			echo "# device type: $device_type\n";
-			echo "# device is hardware: ".($device_is_hardware ? "true" : "false")."\n";
-			echo "# device is iso: ".($device_is_iso ? "true" : "false")."\n";
+			fprintf(STDERR, "> device: '$device'\n");
+			fprintf(STDERR, "> device_type: '$device_type'\n");
+			fprintf(STDERR, "> device_is_hardware: ".intval($device_is_hardware)."\n");
+			fprintf(STDERR, "> device_is_iso: ".intval($device_is_iso)."\n");
 
 		}
 
 		// Verify file exists
-		if($device_type != 'wsl' && !file_exists($device)) {
+		if($device_type != 'windows_drive' && !file_exists($device)) {
 			echo "* Couldn't find $device\n";
 			goto next_device;
 		}
@@ -259,7 +237,8 @@
 		if($opt_info || $opt_encode_info || $opt_encode || $opt_copy || $opt_import || $opt_backup || $opt_rip_o_matic)
 			$access_device = true;
 
-		// echo "# access device: ".($access_device ? "true" : "false")."\n";
+		if($debug)
+			fprintf(STDERR, "> access_device: ".intval($access_device)."\n");
 
 		// Look for any conditions where we there is access to the device, but
 		// we need to skip over it because there is no media. Also open the tray
@@ -268,7 +247,7 @@
 		if($device_is_hardware && $access_device) {
 
 			echo "[Device Hardware]\n";
-			echo "* Drive $arg_device\n";
+			echo "* Drive $device\n";
 			$drive = new DVDDrive($device, $debug);
 
 			$drive_status = $drive->get_status();
@@ -278,11 +257,11 @@
 				goto drive_ready;
 			} else {
 				$has_media = false;
-				echo "* Drive $arg_device does not have any media\n";
+				echo "* Drive '$arg_device' does not have any media\n";
 				goto next_device;
 			}
 
-			echo "* Drive $arg_device not ready, skipping\n";
+			echo "* Drive '$device' not ready, skipping\n";
 			goto next_device;
 
 		}
@@ -294,7 +273,7 @@
 			$disc_type = get_disc_type($device, $debug);
 
 			if($debug)
-				echo "# disc type: $disc_type\n";
+				echo fprintf(STDERR, "> disc_type: '$disc_type'\n");
 
 			if($disc_type == 'dvd')
 				$disc_name = 'DVD';
