@@ -294,7 +294,6 @@
 
 			if(!$dvd->opened) {
 				echo "* Opening $device FAILED\n";
-exit(1);
 				goto next_device;
 			}
 
