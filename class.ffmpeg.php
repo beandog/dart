@@ -15,9 +15,7 @@
 		public $input_opts = '';
 		public $output_opts = '';
 		public $duration = 0;
-		public $fullscreen = false;
 		public $disc_type = 'dvd';
-		public $genpts = false;
 		public $overwrite = null;
 
 		// DVD source
@@ -32,15 +30,11 @@
 
 		// Video
 		public $container = '';
-		public $vcodec = 'copy';
-		public $vcodec_opts = '';
 		public $video_filters = array();
 		public $cq = 0;
 		public $preset = '';
 
 		// Audio
-		public $acodec = 'copy';
-		public $acodec_opts = '';
 		public $audio_streams = array();
 
 		public function debug($bool = true) {
@@ -78,14 +72,6 @@
 
 		public function set_duration($int) {
 			$this->duration = abs(intval($int));
-		}
-
-		public function fullscreen($bool = true) {
-			$this->fullscreen = boolval($bool);
-		}
-
-		public function generate_pts($bool = true) {
-			$this->genpts = true;
 		}
 
 		/** Filename **/
@@ -131,14 +117,6 @@
 				$this->stop_chapter = $stop;
 		}
 
-		public function set_vcodec($str) {
-			$this->vcodec = $str;
-		}
-
-		public function set_vcodec_opts($str) {
-			$this->vcodec_opts = $str;
-		}
-
 		public function set_cq($int) {
 			$this->cq = $int;
 		}
@@ -149,16 +127,6 @@
 
 		public function add_video_filter($str) {
 			$this->video_filters[] = $str;
-		}
-
-		public function set_acodec($str) {
-			if($str == 'mp3')
-				$str = 'libmp3lame';
-			$this->acodec = $str;
-		}
-
-		public function set_acodec_opts($str) {
-			$this->acodec_opts = $str;
 		}
 
 		public function add_audio_stream($streamid = '0x80') {
@@ -225,17 +193,12 @@
 			}
 
 			if($this->debug) {
-				$cmd[] = "-report";
 				$cmd[] = "-loglevel 'verbose'";
 			} elseif($this->verbose) {
-				$cmd[] = "-report";
 				$cmd[] = "-loglevel 'info'";
 			} else {
 				$cmd[] = "-loglevel 'quiet' -stats";
 			}
-
-			if($this->genpts && $ffmpeg)
-				$cmd[] = "-fflags +genpts";
 
 			if($this->disc_type == 'dvd' && (($ffmpeg) && !$use_pipe))
 				$cmd[] = "-f 'dvdvideo'";

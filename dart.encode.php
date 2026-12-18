@@ -227,7 +227,7 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 
 				/** Video **/
 
-				$ffmpeg->set_vcodec('h264_nvenc');
+				$ffmpeg->add_argument('vcodec', 'h264_nvenc');
 
 				$ffmpeg->set_cq($cq);
 
