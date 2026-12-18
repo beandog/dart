@@ -70,18 +70,22 @@
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
+	/*
 	$parser->addOption('opt_reencode', array(
 		'long_name' => '--reencode',
 		'description' => 'Reencode to mp4',
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
+	*/
+	/*
 	$parser->addOption('opt_replace', array(
 		'long_name' => '--replace',
 		'description' => 'Reencode to mp4 and delete the original',
 		'action' => 'StoreTrue',
 		'default' => false,
 	));
+	*/
 	$parser->addOption('verbose', array(
 		'short_name' => '-v',
 		'description' => 'Verbose output',
@@ -151,8 +155,8 @@
 	require_once 'models/series.php';
 	require_once 'models/episodes.php';
 
-	if($opt_replace)
-		$opt_reencode = true;
+	//if($opt_replace)
+	//	$opt_reencode = true;
 
 foreach($filenames as $filename) {
 
@@ -165,8 +169,8 @@ foreach($filenames as $filename) {
 	if(!in_array($extension, array('mkv', 'mpg', 'mp4')))
 		goto next_episode;
 
-	if($opt_reencode && $extension == 'mp4')
-		goto next_episode;
+	// if($opt_reencode && $extension == 'mp4')
+	//	goto next_episode;
 
 	if(is_link($filename)) {
 		$src_basename = basename($filename);
@@ -307,7 +311,7 @@ foreach($filenames as $filename) {
 	$arg_episode_filename = escapeshellarg($realpath);
 
 	// Get JSON
-	if($opt_json || $opt_info || $opt_import || $opt_reencode) {
+	if($opt_json || $opt_info || $opt_import) {
 
 		$media_info = media_info($filename);
 
@@ -316,6 +320,7 @@ foreach($filenames as $filename) {
 			continue;
 		}
 
+		/*
 		if($opt_reencode) {
 
 			$ffmpeg = new FFMpeg;
@@ -333,10 +338,6 @@ foreach($filenames as $filename) {
 				$ffmpeg->add_argument('c:a', 'aac');
 				$ffmpeg->add_argument('b:a', $arr_audio_channel_bitrates_map[$media_info['audio_channels']]);
 			}
-			/*
-			if(!is_null($arr_info['scodec']))
-				$ffmpeg->add_argument('scodec', 'copy');
-			*/
 			$ffmpeg->add_option('sn');
 			$ffmpeg->add_argument('map_metadata', '0');
 			$ffmpeg->add_option('n');
@@ -362,6 +363,7 @@ foreach($filenames as $filename) {
 			goto next_episode;
 
 		}
+		*/
 
 		if($opt_json) {
 			$str_json = json_encode($media_info, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
