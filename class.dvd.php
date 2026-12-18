@@ -50,7 +50,7 @@
 
 			$binary = 'dvd_info';
 
-			$device_type = get_device_type($device, $this->debug);
+			$device_type = get_device_type($device, $debug);
 
 			if($device_type == 'windows_drive' || $device_type == 'wsl_mount')
 				$binary = 'dvd_info.exe';
