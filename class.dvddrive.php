@@ -8,7 +8,6 @@
 		public $device;
 		public $debug;
 		public $has_media = false;
-		public $arr_drive_status = array('', 'CDS_NO_DISC', 'CDS_TRAY_OPEN', 'CDS_DRIVE_NOT_READY', 'CDS_DISK_OK', 'CDS_ERR_DEVTYPE', 'CDS_ERR_OPEN');
 
 		/**
 		 * Load the class. Assume it's a device, and return false otherwise.
@@ -18,10 +17,7 @@
 			if($debug)
 				echo "[DVDDrive]\n";
 
-			$device_type = get_device_type($device);
-
-			if($debug)
-				echo "* Device type: $device_type\n";
+			$device_type = get_device_type($device, $debug);
 
 			$this->device = $device;
 
@@ -42,46 +38,6 @@
 				echo "* $arg_device doesn't exist\n";
 
 			return false;
-
-		}
-
-		function load_drive() {
-
-			$os = os();
-
-			if($os == 'tux') {
-				return $this->load_tux_drive();
-			} elseif($os == 'wsl') {
-				return true;
-			} else {
-				return false;
-			}
-
-		}
-
-		function get_tux_drive_status() {
-
-			$arg_device = escapeshellarg($this->device);
-
-			if($this->debug)
-				echo "* Getting Linux optical drive status for $arg_device\n";
-
-			$cmd = "dvd_drive_status $arg_device";
-
-			if($this->debug)
-				echo "* Executing $cmd\n";
-			else
-				$cmd .= " &> /dev/null";
-
-			exec($cmd, $output, $retval);
-
-			$drive_status = $this->arr_drive_status[$retval];
-			$d_drive_status = escapeshellarg($drive_status);
-
-			if($this->debug)
-				echo "* Drive status: $d_drive_status";
-
-			return $retval;
 
 		}
 
