@@ -22,7 +22,7 @@
 		elseif(is_file($device) && filesize($device))
 			$device_type == 'iso';
 
-		if($os == 'tux' && is_dir($device) && $dirname($device) == '/dev')
+		if($os == 'tux' && dirname($device) == '/dev')
 			$device_type = 'device';
 
 		if($os == 'bsd' && dirname($device) == '/dev')
