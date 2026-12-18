@@ -252,16 +252,26 @@
 			echo "* Drive $device\n";
 			$drive = new DVDDrive($device, $debug);
 
-			$drive_status = $drive->get_status();
+			$drive_status = $drive->get_status($device, $debug);
 
-			if(($os == 'tux' && $drive_status == 4) || ($os == 'wsl' && $drive_status == 0)) {
+			if($os == 'tux' && $drive_status == 4) {
 				$has_media = true;
 				goto drive_ready;
-			} else {
-				$has_media = false;
-				echo "* Drive '$arg_device' does not have any media\n";
-				goto next_device;
 			}
+
+			if($os == 'wsl' && $drive_status == 0) {
+				$has_media = true;
+				goto drive_ready;
+			}
+
+			if($os == 'bsd' && $drive_status == 2) {
+				$has_media = true;
+				goto drive_ready;
+			}
+
+			$has_media = false;
+			echo "* Drive '$arg_device' does not have any media\n";
+			goto next_device;
 
 			echo "* Drive '$device' not ready, skipping\n";
 			goto next_device;
