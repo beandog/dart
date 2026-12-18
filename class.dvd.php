@@ -4,6 +4,10 @@
 
 	class DVD {
 
+		public $dvd_info = array();
+		public $debug = false;
+		public $opened = false;
+
 		function __construct($device, $debug = false) {
 
 			if($debug) {
