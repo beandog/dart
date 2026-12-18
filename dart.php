@@ -219,7 +219,7 @@
 			$device_is_iso = false;
 
 		// Verify file exists
-		if($device_type != 'windows_drive' && !file_exists($device)) {
+		if($device_type != 'windows_drive' && !realpath($device)) {
 			echo "* Couldn't find $device\n";
 			goto next_device;
 		}
