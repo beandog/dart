@@ -192,10 +192,12 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 
 			$ffmpeg->add_argument('map', 'v:0');
 			$ffmpeg->add_argument('c:v', 'copy');
-			$ffmpeg->add_argument('c:a', 'aac');
+			$ffmpeg->add_argument('c:a', 'copy');
+
+			// $ffmpeg->add_argument('c:a', 'aac');
 			// No matter what, the audio quality of any Blu-ray is going to be high,
 			// so give it plenty of space
-			$ffmpeg->add_argument('b:a', '768k');
+			// $ffmpeg->add_argument('b:a', '768k');
 
 			if($use_pipe || $opt_pipe) {
 

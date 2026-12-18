@@ -31,8 +31,10 @@ if($disc_type == 'dvd' && $dvd_encoder == 'handbrake' && ($opt_encode_info || $o
 
 	$handbrake->add_audio_track($tracks_model->audio_ix);
 
-	$handbrake->add_argument('aencoder', 'fdk_aac');
-	$handbrake->add_argument('aq', '5');
+	$handbrake->add_argument('aencoder', 'copy');
+
+	// $handbrake->add_argument('aencoder', 'fdk_aac');
+	// $handbrake->add_argument('aq', '5');
 
 	/** Chapters **/
 

@@ -152,8 +152,10 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	$audio_bitrate = $arr_audio_channel_bitrates_map[$audio_channels];
 	$ffmpeg->add_argument('map', "i:$audio_stream_id?");
 
-	$ffmpeg->add_argument('c:a', 'aac');
-	$ffmpeg->add_argument('b:a', $audio_bitrate);
+	$ffmpeg->add_argument('c:a', 'copy');
+
+	// $ffmpeg->add_argument('c:a', 'aac');
+	// $ffmpeg->add_argument('b:a', $audio_bitrate);
 
 	// Remove closed captioning. There are only 367 cartoon episodes that have CC and *not* vobsub
 	// TMNT '87 (208), TMNT 2012 (119), Droopy, and Scooby-Doo Show
