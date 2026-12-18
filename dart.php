@@ -117,7 +117,7 @@
 
 		foreach($devices as $device) {
 
-			$device_type = get_device_type($device);
+			$device_type = get_device_type($device, $debug);
 
 			if($opt_rename_iso && $device_type == 'device')
 				continue;
@@ -192,9 +192,6 @@
 		// If disc has an entry in the database
 		$disc_indexed = false;
 
-		// If all the disc metadata is in the database
-		$disc_archived = false;
-
 		// Is the source filename a block device
 		$device_is_hardware = false;
 
@@ -204,30 +201,20 @@
 		// If it's DVD drive, can it be accessed
 		$access_drive = false;
 
-		// Are we missing any data in the database
-		$missing_import_data = false;
-		$missing_audio_streams = false;
-
 		// Does the device tray have media
 		$has_media = false;
 
-		// Check if source filename is a block device or not
-		$device_is_hardware = false;
-		$device_is_iso = false;
-		if($device_type == 'device' || $device_type == 'windows_drive') {
+		// Legacy helper booleans
+		if($device_type == 'device' || $device_type == 'windows_drive')
 			$device_is_hardware = true;
-		} elseif($device_type == 'iso') {
+		else
+			$device_is_hardware = false;
+
+		// Check if source filename is a block device or not
+		if($device_type == 'iso')
 			$device_is_iso = true;
-		}
-
-		if($debug) {
-
-			fprintf(STDERR, "> device: '$device'\n");
-			fprintf(STDERR, "> device_type: '$device_type'\n");
-			fprintf(STDERR, "> device_is_hardware: ".intval($device_is_hardware)."\n");
-			fprintf(STDERR, "> device_is_iso: ".intval($device_is_iso)."\n");
-
-		}
+		else
+			$device_is_iso = false;
 
 		// Verify file exists
 		if($device_type != 'windows_drive' && !file_exists($device)) {
@@ -240,7 +227,7 @@
 			$access_device = true;
 
 		if($debug)
-			fprintf(STDERR, "> access_device: ".intval($access_device)."\n");
+			echo "> access_device: ".($access_device ? 'yes' : 'no')."\n";
 
 		// Look for any conditions where we there is access to the device, but
 		// we need to skip over it because there is no media. Also open the tray
@@ -283,9 +270,6 @@
 		if($access_device) {
 
 			$disc_type = get_disc_type($device, $debug);
-
-			if($debug)
-				echo fprintf(STDERR, "> disc_type: '$disc_type'\n");
 
 			if($disc_type == 'dvd')
 				$disc_name = 'DVD';
