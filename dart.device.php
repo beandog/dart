@@ -5,6 +5,9 @@
 		if(str_contains(php_uname('r'), 'WSL2'))
 			return 'wsl';
 
+		if(php_uname('s') == 'FreeBSD')
+			return 'bsd';
+
 		return 'tux';
 
 	}
