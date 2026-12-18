@@ -6,6 +6,8 @@
 	require_once 'dart.parser.php';
 
 	$os = os();
+	$disc_type = '';
+	$device_type = '';
 
 	if(!count($devices)) {
 		if($os == 'tux')
@@ -170,6 +172,8 @@
 	foreach($devices as $device) {
 
 		start:
+
+		$disc_type = '';
 
 		$device_type = get_device_type($device);
 
