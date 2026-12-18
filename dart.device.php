@@ -14,13 +14,26 @@
 
 	function get_device_type($device, $debug = false) {
 
+		if($debug) {
+			echo "> get_device_type($device)\n";
+			if(is_link($device))
+				echo "> symlink: yes\n";
+			elseif(is_file($device))
+				echo "> is_file($device): yes\n";
+			echo "> realpath: ".realpath($device)."\n";
+			echo "> filesize: ".filesize(realpath($device))."\n";
+		}
+
 		$os = os();
 		$device_type = '';
 
+		$device = realpath($device);
+
 		if(is_dir($device))
 			$device_type = 'directory';
-		elseif(is_file($device) && filesize($device))
-			$device_type == 'iso';
+
+		if(is_file($device) && filesize($device))
+			$device_type = 'iso';
 
 		if($os == 'tux' && dirname($device) == '/dev')
 			$device_type = 'device';
@@ -28,15 +41,14 @@
 		if($os == 'bsd' && dirname($device) == '/dev')
 			$device_type = 'device';
 
-		if($os == 'wsl') {
-			if(is_dir($device) && dirname($device) == '/mnt')
-				$device_type = 'wsl_mount';
-			elseif(substr(strtoupper($device), 0, 2) == 'D:' || substr(strtoupper($device), 0, 2) == 'E:')
-				$device_type = 'windows_drive';
-		}
+		if($os == 'wsl' && is_dir($device) && dirname($device) == '/mnt')
+			$device_type = 'wsl_mount';
+
+		if($os == 'wsl' && ($device == 'D:' || $device == 'E:'))
+			$device_type = 'windows_drive';
 
 		if($debug)
-			fprintf(STDERR, "> device_type: '$device_type'\n");
+			echo "> device_type: $device_type\n";
 
 		return $device_type;
 
