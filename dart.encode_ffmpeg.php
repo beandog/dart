@@ -74,28 +74,26 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	}
 
 	$ffmpeg->add_argument('vf', $vf);
-	$ffmpeg->add_argument('vcodec', 'h264_nvenc');
-	$ffmpeg->add_argument('preset', 'p7');
-	$ffmpeg->add_argument('tune', 'hq');
-	$ffmpeg->add_argument('rc', 'vbr');
-	$ffmpeg->add_argument('cq', '18');
-	$ffmpeg->add_argument('b:v', '0');
-	$ffmpeg->add_argument('maxrate:v', '0');
-	$ffmpeg->add_argument('rc-lookahead', '32');
-	$ffmpeg->add_argument('spatial-aq', '1');
-	if($digital_video)
-		$ffmpeg->add_argument('aq-strength', '6');
-	else
-		$ffmpeg->add_argument('aq-strength', '10');
-	/*
-	// Features not available on GTX 1060
-	if(php_uname('n') != 'tobe') {
-		$ffmpeg->add_argument('temporal-aq', '1');
-		$ffmpeg->add_argument('bf', '3');
-		$ffmpeg->add_argument('b_ref_mode', 'middle');
+
+	if($os == 'bsd')
+		$ffmpeg->add_argument('vcodec', 'libx264');
+
+	if($os == 'tux' || $os == 'wsl')
+		$ffmpeg->add_argument('vcodec', 'h264_nvenc');
+		$ffmpeg->add_argument('preset', 'p7');
+		$ffmpeg->add_argument('tune', 'hq');
+		$ffmpeg->add_argument('rc', 'vbr');
+		$ffmpeg->add_argument('cq', '18');
+		$ffmpeg->add_argument('b:v', '0');
+		$ffmpeg->add_argument('maxrate:v', '0');
+		$ffmpeg->add_argument('rc-lookahead', '32');
+		$ffmpeg->add_argument('spatial-aq', '1');
+		if($digital_video)
+			$ffmpeg->add_argument('aq-strength', '6');
+		else
+			$ffmpeg->add_argument('aq-strength', '10');
+		$ffmpeg->add_argument('multipass', 'fullres');
 	}
-	*/
-	$ffmpeg->add_argument('multipass', 'fullres');
 
 	// Set color metadata to match same as source
 	if($video_format == 'ntsc') {
