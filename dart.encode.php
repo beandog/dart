@@ -55,7 +55,7 @@ if($disc_indexed && ($opt_encode_info || $opt_encode || $opt_copy || $opt_ffmpeg
 		}
 	}
 
-	$container = 'mp4';
+	$container = 'mkv';
 
 	if($disc_type == 'dvd' && $opt_copy) {
 		$dvd_encoder = 'dvd_copy';
