@@ -17,6 +17,7 @@
 	$missing_bluray_metadata = false;
 	$missing_episode_metadata = false;
 
+	/*
 	if(is_null($dvds_model->dvd_json)) {
 		if($debug)
 			echo "# populating 'dvd_json' column\n";
@@ -26,6 +27,7 @@
 			echo "# updating 'dvd_json' column\n";
 		$dvds_model->dvd_json = json_encode($dvd->dvd_info);
 	}
+	*/
 
 	if($disc_indexed && $access_device && $disc_type == 'dvd') {
 		$missing_dvd_metadata = $dvds_model->dvd_missing_metadata($debug);
