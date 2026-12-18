@@ -43,8 +43,6 @@
 
 	/** Start everything **/
 
-	$os = os();
-
 	// Handle parser arguments and options
 	if($debug)
 		$verbose = true;
@@ -117,16 +115,16 @@
 
 		foreach($devices as $device) {
 
-			$device_type = get_device_type($device, $debug);
+			$device_type = get_device_type($device);
 
 			if($opt_rename_iso && $device_type == 'device')
 				continue;
 
-			$disc_type = get_disc_type($device, $debug);
+			$disc_type = get_disc_type($device);
 
 			if($disc_type == 'dvd') {
 
-				$dvd = new DVD($device, $debug);
+				$dvd = new DVD($device);
 				if(!$dvd->opened)
 					continue;
 
@@ -173,7 +171,7 @@
 
 		start:
 
-		$device_type = get_device_type($device, $debug);
+		$device_type = get_device_type($device);
 
 		if($verbose)
 			echo "[Initialization]\n";
@@ -237,9 +235,9 @@
 
 			echo "[Device Hardware]\n";
 			echo "* Drive $device\n";
-			$drive = new DVDDrive($device, $debug);
+			$drive = new DVDDrive($device);
 
-			$drive_status = $drive->get_status($device, $debug);
+			$drive_status = $drive->get_status($device);
 
 			if($os == 'tux' && $drive_status == 4) {
 				$has_media = true;
@@ -269,7 +267,7 @@
 
 		if($access_device) {
 
-			$disc_type = get_disc_type($device, $debug);
+			$disc_type = get_disc_type($device);
 
 			if($disc_type == 'dvd')
 				$disc_name = 'DVD';
@@ -283,9 +281,9 @@
 			}
 
 			if($disc_type == 'dvd') {
-				$dvd = new DVD($device, $debug);
+				$dvd = new DVD($device);
 			} elseif($disc_type == 'bluray') {
-				$dvd = new Bluray($device, $debug);
+				$dvd = new Bluray($device);
 			}
 
 			if(!$dvd->opened) {

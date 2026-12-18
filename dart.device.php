@@ -12,7 +12,10 @@
 
 	}
 
-	function get_device_type($device, $debug = false) {
+	function get_device_type($device) {
+
+		global $os;
+		global $debug;
 
 		if($debug) {
 			echo "> get_device_type($device)\n";
@@ -24,7 +27,6 @@
 			echo "> filesize: ".filesize(realpath($device))."\n";
 		}
 
-		$os = os();
 		$device_type = '';
 
 		$device = realpath($device);
@@ -54,9 +56,10 @@
 
 	}
 
-	function get_disc_type($device, $debug = false) {
+	function get_disc_type($device) {
 
-		$os = os();
+		global $debug;
+		global $os;
 
 		$device_type = get_device_type($device);
 
@@ -105,7 +108,9 @@
 
 	}
 
-	function udfinfo($device, $debug = false) {
+	function udfinfo($device) {
+
+		global $debug;
 
 		if(!file_exists('/usr/bin/udfinfo')) {
 			echo "# !!! Missing 'udfinfo' binary\n";
@@ -155,9 +160,10 @@
 	}
 
 	// Get DVD total filesize, rounding up to megabytes, so unless it's not a file it will always be 1+
-	function disc_filesize($device, $debug = false) {
+	function disc_filesize($device) {
 
-		$os = os();
+		global $debug;
+		global $os;
 
 		$device_type = get_device_type($device);
 
@@ -198,7 +204,7 @@
 
 		if($device_type == 'device' && $os == 'tux') {
 
-			$arr_udf_info = udfinfo($device, $debug);
+			$arr_udf_info = udfinfo($device);
 
 			if(!$arr_udf_info)
 				return 0;
