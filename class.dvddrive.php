@@ -90,7 +90,7 @@
 		/**
 		 * Get the status of a DVD drive
 		 */
-		function get_status() {
+		function get_status($device, $debug = false) {
 
 			global $os;
 
@@ -147,6 +147,25 @@
 						$message = "Drive couldn't be opened, sleeping two seconds and ttrying again";
 						$retry = true;
 						break;
+				}
+
+			}
+
+			if($os == 'bsd') {
+
+				$cmd = "dvd_drive_status '$device'";
+
+				if($this->debug)
+					echo "* Executing $cmd for BSD\n";
+				else
+					$cmd .= " 2> /dev/null";
+
+				exec($cmd, $arr, $retval);
+
+				if($retval == 2) {
+					$status = 'has media :D';
+					$message = 'Drive is ready and has media';
+					$ready = true;
 				}
 
 			}
