@@ -78,7 +78,7 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	if($os == 'bsd')
 		$ffmpeg->add_argument('vcodec', 'libx264');
 
-	if($os == 'tux' || $os == 'wsl')
+	if($os == 'tux' || $os == 'wsl') {
 		$ffmpeg->add_argument('vcodec', 'h264_nvenc');
 		$ffmpeg->add_argument('preset', 'p7');
 		$ffmpeg->add_argument('tune', 'hq');
