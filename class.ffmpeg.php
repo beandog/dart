@@ -12,8 +12,6 @@
 		public $ffmpeg_opts = array();
 		public $ffmpeg_args = array();
 		public $metadata = array();
-		public $input_opts = '';
-		public $output_opts = '';
 		public $duration = 0;
 		public $disc_type = 'dvd';
 		public $overwrite = null;
@@ -29,10 +27,8 @@
 		public $stop_chapter = 0;
 
 		// Video
-		public $container = '';
 		public $video_filters = array();
 		public $cq = 0;
-		public $preset = '';
 
 		// Audio
 		public $audio_streams = array();
@@ -84,19 +80,10 @@
 
 		public function output_filename($str) {
 			$this->output_filename = $str;
-			$this->container = pathinfo($str, PATHINFO_EXTENSION);
 		}
 
 		public function set_disc_type($str) {
 			$this->disc_type = $str;
-		}
-
-		public function input_opts($str) {
-			$this->input_opts = $str;
-		}
-
-		public function output_opts($str) {
-			$this->output_opts = $str;
 		}
 
 		public function input_track($str) {
@@ -119,10 +106,6 @@
 
 		public function set_cq($int) {
 			$this->cq = $int;
-		}
-
-		public function set_preset($str) {
-			$this->preset = $str;
 		}
 
 		public function add_video_filter($str) {
