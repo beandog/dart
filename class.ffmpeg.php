@@ -186,9 +186,6 @@
 			if($this->disc_type == 'dvd' && (($ffmpeg) && !$use_pipe))
 				$cmd[] = "-f 'dvdvideo'";
 
-			if($this->input_opts)
-				$cmd[] = $this->input_opts;
-
 			if($ffmpeg && !$use_pipe) {
 
 				if($this->disc_type == 'dvd' && $this->dvd_track)
@@ -215,9 +212,6 @@
 			$cmd[] = "-i $arg_input";
 
 			$args = array();
-
-			if($this->output_opts)
-				$cmd[] = $this->output_opts;
 
 			foreach($this->ffmpeg_opts as $str)
 				$cmd[] = $str;
