@@ -15,7 +15,6 @@
 	function get_device_type($device, $debug = false) {
 
 		$os = os();
-
 		$device_type = '';
 
 		if(is_dir($device))
@@ -24,6 +23,9 @@
 			$device_type == 'iso';
 
 		if($os == 'tux' && is_dir($device) && $dirname($device) == '/dev')
+			$device_type = 'device';
+
+		if($os == 'bsd' && dirname($device) == '/dev')
 			$device_type = 'device';
 
 		if($os == 'wsl') {
@@ -143,6 +145,8 @@
 	// Get DVD total filesize, rounding up to megabytes, so unless it's not a file it will always be 1+
 	function disc_filesize($device, $debug = false) {
 
+		$os = os();
+
 		$device_type = get_device_type($device);
 
 		if(!$device_type)
@@ -180,7 +184,7 @@
 		if($device_type == 'iso')
 			$bytes = filesize($device);
 
-		if($device_type == 'device') {
+		if($device_type == 'device' && $os == 'tux') {
 
 			$arr_udf_info = udfinfo($device, $debug);
 
@@ -190,6 +194,23 @@
 			$blocks = intval($arr_udf_info['blocks']);
 
 			$bytes = $blocks * 2048;
+
+		}
+
+		if($device_type == 'device' && $os == 'bsd') {
+
+			$cmd = "diskinfo '$device'";
+
+			if($debug)
+				echo "* Executing command: $cmd\n";
+
+			$str = shell_exec($cmd);
+			$str = trim($str);
+
+			$arr = preg_split('/\s+/', $str);
+
+			if(count($arr))
+				$bytes = intval($arr[2]);
 
 		}
 

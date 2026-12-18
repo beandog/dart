@@ -10,6 +10,8 @@
 	if(!count($devices)) {
 		if($os == 'tux')
 			$devices = array('/dev/sr0');
+		elseif($os == 'bsd')
+			$devices = array('/dev/cd0');
 		elseif($os == 'wsl')
 			$devices = array('/mnt/d');
 	}
