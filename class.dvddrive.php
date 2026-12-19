@@ -51,6 +51,8 @@
 			global $os;
 			global $debug;
 
+			$status = '';
+
 			$arg_device = escapeshellarg($this->device);
 
 			echo "* Checking drive status ... ";
