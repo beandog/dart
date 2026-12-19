@@ -4,7 +4,6 @@
 
 		public $device;
 		public $is_iso;
-		public $debug;
 
 		public $opened;
 
@@ -56,10 +55,9 @@
 		// All
 		public $playlist_info;
 
-		function __construct($device = "/dev/bluray", $debug = false) {
+		function __construct($device = '/dev/bluray') {
 
 			$this->device = $device;
-			$this->debug = boolval($debug);
 
 			if(!file_exists($this->device)) {
 				$this->opened = false;
@@ -96,6 +94,8 @@
 		// Scan device to get information, and use helper files if they exist
 		private function bluray_json() {
 
+			global $debug;
+
 			$realpath = realpath($this->device);
 
 			$bluray_json = '';
@@ -128,7 +128,7 @@
 				// Get bluray_id
 				$cmd = "bluray_id $arg_device";
 
-				if($this->debug)
+				if($debug)
 					echo "* Executing: $cmd\n";
 				else
 					$cmd .= " 2> /dev/null";
@@ -170,7 +170,7 @@
 
 				$cmd = "bluray_info --json $arg_device";
 
-				if($this->debug)
+				if(debug)
 					echo "* Executing: $cmd\n";
 				else
 					$cmd .= " 2> /dev/null";
@@ -260,12 +260,13 @@
 		/** Tracks **/
 		private function title_tracks() {
 
+			global $debug;
+
 			// First make sure we can get tracks
 			if(!array_key_exists('playlists', $this->dvd_info)) {
 
-				if($this->debug) {
+				if(debug)
 					echo "* Blu-ray has no titles!!! This is bad.\n";
-				}
 
 				return 0;
 
@@ -308,14 +309,15 @@
 		/** Tracks **/
 		private function playlists() {
 
+			global $debug;
+
 			$this->dvd_info['playlists'] = array();
 
 			// First make sure we can get tracks
 			if(!array_key_exists('titles', $this->dvd_info)) {
 
-				if($this->debug) {
-					echo "* Blu-ray has no titles!!! This is bad.\n";
-				}
+				if($debug)
+					echo "* Blu-ray has no playlists!!! This is bad.\n";
 
 				return 1;
 
@@ -342,6 +344,8 @@
 		 */
 		public function size() {
 
+			global $debug;
+
 			// Running stat on a single image file not supported right now
 			$kb_size = 0;
 
@@ -359,7 +363,7 @@
 
 				$cmd = "du -s $arg_device";
 
-				if($this->debug)
+				if(debug)
 					echo "* Executing: $cmd\n";
 
 				$output = array();
@@ -541,6 +545,8 @@
 		/** KEYDB.cfg testing **/
 		public function test_keydb($filename) {
 
+			global $debug;
+
 			if(!file_exists($filename))
 				return false;
 
@@ -549,7 +555,7 @@
 
 			$cmd = "bluray_info -m -k $arg_keydb $arg_device 2>&1 | grep -q 'aacs_open() failed'";
 
-			if($this->debug)
+			if($debug)
 				echo "* Executing: $cmd\n";
 
 			$output = array();

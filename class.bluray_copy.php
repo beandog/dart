@@ -2,9 +2,6 @@
 
 	class BlurayCopy {
 
-		public $debug = false;
-		public $verbose = false;
-
 		// bluray_copy
 		public $bluray_copy_opts = '';
 		public $bluray_copy_output = '/dev/null';
@@ -13,14 +10,6 @@
 		public $track;
 		public $input_filename = '/dev/sr0';
 		public $output_filename = 'bluray_copy.m2ts';
-
-		public function debug($bool = true) {
-			$this->debug = $this->verbose = boolval($bool);
-		}
-
-		public function verbose($bool = true) {
-			$this->verbose = boolval($bool);
-		}
 
 		/** Filename **/
 		public function input_filename($src) {

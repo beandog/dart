@@ -3,8 +3,6 @@
 	class HandBrake {
 
 		// Handbrake
-		public $verbose = false;
-		public $debug = false;
 		public $track;
 		public $arguments = array();
 		public $options = array();
@@ -27,13 +25,6 @@
 		public $starting_chapter;
 		public $ending_chapter;
 
-		function debug($bool = true) {
-			$this->debug = $this->verbose = boolval($bool);
-		}
-
-		function verbose($bool = true) {
-			$this->verbose = boolval($bool);
-		}
 
 		public function set_disc_type($str) {
 			$this->disc_type = $str;
@@ -180,6 +171,8 @@
 		 */
 		public function scan($max_wait_time = 10) {
 
+			global $debug;
+
 			$options = '';
 
 			$this->dvd['streams']['audio'] = array();
@@ -205,7 +198,7 @@
 				2 => array('file', '/dev/null', 'a')
 			);
 
-			if($this->debug) {
+			if($debug) {
 				echo "* Executing: $cmd\n";
 				echo "* Saving output to $output_file\n";
 			}
@@ -244,7 +237,7 @@
 			}
 
 			$arr = file($output_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
-			if(!$this->debug)
+			if(!$debug)
 				unlink($output_file);
 
 			// Strip out library messages
@@ -324,14 +317,16 @@
 
 		public function encode() {
 
+			global $debug;
+
 			$str = $this->get_executable_string();
 
-			if($this->debug)
+			if($debug)
 				echo "Executing: ".escapeshellcmd($str)."\n";
 
 			$return_var = null;
 
-			if($this->debug) {
+			if($debug) {
 				$cmd = escapeshellcmd($str);
 				passthru($cmd, $return_var);
 			} else {

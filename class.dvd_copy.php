@@ -2,9 +2,6 @@
 
 	class DVDCopy {
 
-		public $debug = false;
-		public $verbose = false;
-
 		// dvd_copy
 		public $dvd_copy = 'dvd_copy';
 		public $dvd_copy_opts = '';
@@ -23,14 +20,6 @@
 		public $audio = true;
 		public $audio_tracks = array();
 		public $audio_streams = array();
-
-		public function debug($bool = true) {
-			$this->debug = $this->verbose = boolval($bool);
-		}
-
-		public function verbose($bool = true) {
-			$this->verbose = boolval($bool);
-		}
 
 		/** Filename **/
 		public function input_filename($src) {
@@ -80,7 +69,7 @@
 
 		public function get_executable_string() {
 
-			$os = os();
+			global $os;
 
 			$binary = 'dvd_copy';
 			if($os == 'wsl') {

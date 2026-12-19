@@ -12,7 +12,9 @@
 		/**
 		 * Load the class. Assume it's a device, and return false otherwise.
 		 */
-		function __construct($device, $debug) {
+		function __construct($device) {
+
+			global $debug;
 
 			if($debug)
 				echo "[DVDDrive]\n";
@@ -20,8 +22,6 @@
 			$device_type = get_device_type($device, $debug);
 
 			$this->device = $device;
-
-			$this->debug = boolval($debug);
 
 			$arg_device = escapeshellarg($device);
 
@@ -46,9 +46,10 @@
 		/**
 		 * Get the status of a DVD drive
 		 */
-		function get_status($device, $debug = false) {
+		function get_status($device) {
 
 			global $os;
+			global $debug;
 
 			$arg_device = escapeshellarg($this->device);
 
@@ -58,7 +59,7 @@
 
 				$cmd = "dvd_drive_status $arg_device";
 
-				if($this->debug)
+				if($debug)
 					echo "* Executing $cmd\n";
 				else
 					$cmd .= " 2> /dev/null";
@@ -111,7 +112,7 @@
 
 				$cmd = "dvd_drive_status '$device'";
 
-				if($this->debug)
+				if($debug)
 					echo "* Executing $cmd for BSD\n";
 				else
 					$cmd .= " 2> /dev/null";

@@ -5,19 +5,16 @@
 	class DVD {
 
 		public $dvd_info = array();
-		public $debug = false;
 		public $opened = false;
 
-		function __construct($device, $debug = false) {
+		function __construct($device) {
 
-			if($debug) {
+			global $debug;
+
+			if($debug)
 				echo "> DVD->__construct()\n";
-				$this->debug = true;
-			} else {
-				$this->debug = false;
-			}
 
-			$this->dvd_info = $this->get_dvd_info($device, $debug);
+			$this->dvd_info = $this->get_dvd_info($device);
 
 			if(count($this->dvd_info))
 				$this->opened = true;
@@ -28,7 +25,9 @@
 
 		public function __get($variable) {
 
-			if($this->debug)
+			global $debug;
+
+			if($debug)
 				echo "> DVD->__get($variable)\n";
 
 			if($variable == 'dvd_info')
@@ -45,7 +44,9 @@
 
 		/** Hardware **/
 
-		public function get_dvd_info($device, $debug = false) {
+		public function get_dvd_info($device) {
+
+			global $debug;
 
 			if($debug)
 				echo "> DVD->get_dvd_info($device)\n";
@@ -54,7 +55,7 @@
 
 			$binary = 'dvd_info';
 
-			$device_type = get_device_type($device, $debug);
+			$device_type = get_device_type($device);
 
 			if($device_type == 'windows_drive' || $device_type == 'wsl_mount')
 				$binary = 'dvd_info.exe';

@@ -6,12 +6,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 
 	$ffmpeg = new FFMpeg();
 
-	if($debug)
-		$ffmpeg->debug();
-
-	if($verbose)
-		$ffmpeg->verbose();
-
 	if($os == 'wsl' && $device_type == 'wsl')
 		$ffmpeg->use_exe(true);
 	else

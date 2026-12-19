@@ -2,9 +2,6 @@
 
 	class FFMpeg {
 
-		public $debug = false;
-		public $verbose = false;
-
 		// ffmpeg
 		public $encoder = 'ffmpeg';
 		public $ffmpeg = false;
@@ -32,14 +29,6 @@
 
 		// Audio
 		public $audio_streams = array();
-
-		public function debug($bool = true) {
-			$this->debug = $this->verbose = boolval($bool);
-		}
-
-		public function verbose($bool = true) {
-			$this->verbose = boolval($bool);
-		}
 
 		public function overwrite($bool) {
 			$this->overwrite = boolval($bool);
@@ -131,6 +120,8 @@
 
 		public function cropdetect() {
 
+			global $debug;
+
 			$arr[] = $this->encoder;
 			$arr[] = "-f 'dvdvideo'";
 
@@ -146,7 +137,7 @@
 
 			$cmd  = implode(' ', $arr);
 
-			if($this->debug)
+			if($debug)
 				echo "* Executing $cmd\n";
 
 			exec($cmd, $arr_output);
@@ -158,6 +149,9 @@
 		}
 
 		public function get_executable_string() {
+
+			global $debug;
+			global $verbose;
 
 			$encoder = $this->encoder;
 
@@ -175,9 +169,9 @@
 				$cmd[] = '-hide_banner';
 			}
 
-			if($this->debug) {
+			if($debug) {
 				$cmd[] = "-loglevel 'verbose'";
-			} elseif($this->verbose) {
+			} elseif($verbose) {
 				$cmd[] = "-loglevel 'info'";
 			} else {
 				$cmd[] = "-loglevel 'quiet' -stats";
