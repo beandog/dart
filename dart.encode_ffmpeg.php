@@ -58,13 +58,11 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 	// Can use chapters when not piping
 	if(!$use_pipe) {
 		$starting_chapter = $episodes_model->starting_chapter;
-		if($starting_chapter && $disc_type == 'dvd')
-			$ffmpeg->set_chapters($starting_chapter, NULL);
 		$ending_chapter = $episodes_model->ending_chapter;
-		if($ending_chapter && $disc_type == 'dvd')
-			$ffmpeg->set_chapters(NULL, $ending_chapter);
-		if($starting_chapter && $disc_type == 'bluray')
+		if($starting_chapter)
 			$ffmpeg->set_chapters($starting_chapter, NULL);
+		if($ending_chapter)
+			$ffmpeg->set_chapters(NULL, $ending_chapter);
 	}
 
 	$ffmpeg->add_argument('vf', $vf);
