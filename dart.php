@@ -1,6 +1,8 @@
 #!/usr/bin/env php
 <?php
 
+	$pdo_debug = false;
+
 	require_once 'config.local.php';
 	require_once 'dart.device.php';
 	require_once 'dart.parser.php';

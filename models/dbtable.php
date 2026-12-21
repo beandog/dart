@@ -142,11 +142,18 @@
 
 		public function get_one($sql) {
 
+			global $pdo_debug;
+			if($debug)
+				echo "> dbtable->get_one(): $sql\n";
+
 			global $pg;
 
 			$pdo = $pg->query($sql);
 
 			$var = $pdo->fetchColumn();
+
+			if($pdo_debug)
+				echo "> pdo->fetchColumn(): $var\n";
 
 			return $var;
 
