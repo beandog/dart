@@ -143,7 +143,7 @@
 		public function get_one($sql) {
 
 			global $pdo_debug;
-			if($debug)
+			if($pdo_debug)
 				echo "> dbtable->get_one(): $sql\n";
 
 			global $pg;
