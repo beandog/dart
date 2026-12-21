@@ -8,9 +8,11 @@
 		public $opened;
 
 		// Bluray
+		public $bluray_info;
 		public $dvdread_id;
 		public $disc_id;
 		public $disc_title;
+		public $disc_name;
 		public $title;
 		public $title_tracks;
 		public $bd_playlists;
@@ -163,8 +165,8 @@
 			// Get bluray_json
 			if($bluray_json) {
 
-				$this->dvd_info = $bluray_json;
-				$this->dvd_info['dvdread_id'] = $bluray_md5;
+				$this->bluray_info = $bluray_json;
+				$this->bluray_info['dvdread_id'] = $bluray_md5;
 
 			} else {
 
@@ -197,24 +199,21 @@
 					file_put_contents($bluray_json_filename, $bluray_json_str);
 				}
 
-				$this->dvd_info = $bluray_json;
+				$this->bluray_info = $bluray_json;
 
 			}
 
-			$this->dvd_info['dvdread_id'] = $bluray_md5;
+			$this->bluray_info['dvdread_id'] = $bluray_md5;
 
 			// Legacy metadata
-			// $this->disc_id = strtolower($this->dvd_info['bluray']['disc id']);
-			$this->disc_name = trim($this->dvd_info['bluray']['disc name']);
-			$this->bdinfo_titles = $this->dvd_info['bluray']['bdinfo titles'];
-			$this->hdmv_titles = $this->dvd_info['bluray']['hdmv titles'];
-			$this->bdj_titles = $this->dvd_info['bluray']['bd-j titles'];
+			// $this->disc_id = strtolower($this->bluray_info['bluray']['disc id']);
+			$this->disc_name = trim($this->bluray_info['bluray']['disc name']);
 
 			return true;
 
 		}
 
-		protected function dvd_info_number($arr, $key) {
+		protected function bluray_info_number($arr, $key) {
 
 			if(!array_key_exists($key, $arr))
 				return 0;
@@ -231,7 +230,7 @@
 			if(!$this->opened)
 				return null;
 
-			$dvdread_id = $this->dvd_info['bluray']['dvdread id'];
+			$dvdread_id = $this->bluray_info['bluray']['dvdread id'];
 
 			if(strlen($dvdread_id) != 32)
 				return false;
@@ -251,7 +250,7 @@
 			if(!$this->opened)
 				return null;
 
-			$udf_title = trim($this->dvd_info['bluray']['udf title']);
+			$udf_title = trim($this->bluray_info['bluray']['udf title']);
 
 			return $udf_title;
 
@@ -263,7 +262,7 @@
 			global $debug;
 
 			// First make sure we can get tracks
-			if(!array_key_exists('playlists', $this->dvd_info)) {
+			if(!array_key_exists('playlists', $this->bluray_info)) {
 
 				if(debug)
 					echo "* Blu-ray has no titles!!! This is bad.\n";
@@ -272,7 +271,7 @@
 
 			}
 
-			$title_tracks = count($this->dvd_info['playlists']);
+			$title_tracks = count($this->bluray_info['playlists']);
 
 			return $title_tracks;
 
@@ -286,7 +285,7 @@
 			if(!$this->opened)
 				return null;
 
-			$longest_playlist = $this->dvd_info['bluray']['longest playlist'];
+			$longest_playlist = $this->bluray_info['bluray']['longest playlist'];
 
 			return $longest_playlist;
 
@@ -300,7 +299,7 @@
 			if(!$this->opened)
 				return null;
 
-			$main_playlist = $this->dvd_info['bluray']['main playlist'];
+			$main_playlist = $this->bluray_info['bluray']['main playlist'];
 
 			return $main_playlist;
 
@@ -311,10 +310,10 @@
 
 			global $debug;
 
-			$this->dvd_info['playlists'] = array();
+			$this->bluray_info['playlists'] = array();
 
 			// First make sure we can get tracks
-			if(!array_key_exists('titles', $this->dvd_info)) {
+			if(!array_key_exists('titles', $this->bluray_info)) {
 
 				if($debug)
 					echo "* Blu-ray has no playlists!!! This is bad.\n";
@@ -323,19 +322,19 @@
 
 			}
 
-			foreach($this->dvd_info['titles'] as $arr) {
-				$this->dvd_info['playlists'][$arr['playlist']] = $arr;
+			foreach($this->bluray_info['titles'] as $arr) {
+				$this->bluray_info['playlists'][$arr['playlist']] = $arr;
 				$this->bd_playlists[] = $arr['playlist'];
 			}
 
 			// Completely move from titles to playlists
-			unset($this->dvd_info['titles']);
+			unset($this->bluray_info['titles']);
 
-			ksort($this->dvd_info['playlists'], SORT_NATURAL);
+			ksort($this->bluray_info['playlists'], SORT_NATURAL);
 
 			sort($this->bd_playlists);
 
-			return $this->dvd_info['playlists'];
+			return $this->bluray_info['playlists'];
 
 		}
 
@@ -363,7 +362,7 @@
 
 				$cmd = "du -s $arg_device";
 
-				if(debug)
+				if($debug)
 					echo "* Executing: $cmd\n";
 
 				$output = array();
@@ -388,7 +387,7 @@
 			$playlist = abs(intval($playlist));
 
 			$this->playlist = $playlist;
-			$this->playlist_info = $this->dvd_info['playlists'][$playlist];
+			$this->playlist_info = $this->bluray_info['playlists'][$playlist];
 
 			$this->playlist_length = $this->playlist_length();
 			$this->playlist_msecs = $this->playlist_msecs();
@@ -414,7 +413,7 @@
 		}
 
 		private function playlist_msecs() {
-			return $this->dvd_info_number($this->playlist_info, 'msecs');
+			return $this->bluray_info_number($this->playlist_info, 'msecs');
 		}
 
 		private function playlist_seconds() {
@@ -430,11 +429,11 @@
 		}
 
 		private function playlist_filesize() {
-			return $this->dvd_info_number($this->playlist_info, 'filesize');
+			return $this->bluray_info_number($this->playlist_info, 'filesize');
 		}
 
 		private function playlist_blocks() {
-			return $this->dvd_info_number($this->playlist_info, 'blocks');
+			return $this->bluray_info_number($this->playlist_info, 'blocks');
 		}
 
 		private function title_track_audio_tracks() {
