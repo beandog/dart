@@ -172,7 +172,7 @@
 
 				$cmd = "bluray_info --json $arg_device";
 
-				if(debug)
+				if($debug)
 					echo "* Executing: $cmd\n";
 				else
 					$cmd .= " 2> /dev/null";
