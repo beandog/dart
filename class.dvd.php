@@ -74,7 +74,7 @@
 			exec($cmd, $output, $retval);
 
 			if($debug)
-				echo "> \tretval: $retval\n";
+				echo "> retval: $retval\n";
 
 			if($retval !== 0 || !count($output)) {
 				echo "* Running $cmd FAILED\n";

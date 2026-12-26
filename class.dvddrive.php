@@ -14,12 +14,12 @@
 		 */
 		function __construct($device) {
 
+			global $device_type;
+
 			global $debug;
 
 			if($debug)
 				echo "[DVDDrive]\n";
-
-			$device_type = get_device_type($device, $debug);
 
 			$this->device = $device;
 
@@ -62,11 +62,14 @@
 				$cmd = "dvd_drive_status $arg_device";
 
 				if($debug)
-					echo "* Executing $cmd\n";
+					echo "> cmd: $cmd\n";
 				else
 					$cmd .= " 2> /dev/null";
 
 				exec($cmd, $arr, $retval);
+
+				if($debug)
+					echo "> retval: $retval\n";
 
 				switch($retval) {
 
@@ -115,11 +118,14 @@
 				$cmd = "dvd_drive_status '$device'";
 
 				if($debug)
-					echo "* Executing $cmd for BSD\n";
+					echo "> cmd: $cmd\n";
 				else
 					$cmd .= " 2> /dev/null";
 
 				exec($cmd, $arr, $retval);
+
+				if($debug)
+					echo "> retval: $retval\n";
 
 				if($retval == 2) {
 					$status = 'has media :D';

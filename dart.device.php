@@ -33,7 +33,8 @@
 
 		$device_type = '';
 
-		$device = realpath($device);
+		if(is_link($device) || is_file($device))
+			$device = realpath($device);
 
 		if(is_dir($device))
 			$device_type = 'directory';
@@ -67,25 +68,23 @@
 
 		global $debug;
 		global $os;
+		global $device_type;
 
-		$device_type = get_device_type($device);
-
-		if(!$device_type)
-			return '';
+		// $device_type = get_device_type($device);
 
 		if($device_type == 'windows_drive') {
 
 			$device = $device[0];
 
-			if($os == 'mingw')
-				$cmd = "disc_type.exe $device:\\";
-			else
-				$cmd = "disc_type.exe '$device:\\'";
+			$cmd = "disc_type.exe $device:\\";
 
 			if($debug)
-				echo "* Executing command: $cmd\n";
+				echo "> cmd: $cmd\n";
 
 			$str = trim(shell_exec($cmd));
+
+			if($debug)
+				echo "> $str\n";
 
 			if($str == 'dvd' || $str == 'bluray')
 				return $str;
@@ -105,7 +104,7 @@
 		$cmd = "disc_type $arg_device";
 
 		if($debug)
-			echo "* Executing: $cmd\n";
+			echo "> cmd: $cmd\n";
 		else
 			$cmd .= " 2> /dev/null";
 
@@ -134,13 +133,16 @@
 		$cmd = "udfinfo $arg_device";
 
 		if($debug)
-			echo "* Executing: $cmd\n";
+			echo "> cmd: $cmd\n";
 		else
 			$cmd .= " 2> /dev/null";
 
 		$output = array();
 
 		exec($cmd, $output, $retval);
+
+		if($debug)
+			echo "> retval: $retval\n";
 
 		if($retval !== 0 || !count($output)) {
 			return false;
@@ -173,9 +175,8 @@
 	function disc_filesize($device) {
 
 		global $debug;
+		global $device_type;
 		global $os;
-
-		$device_type = get_device_type($device);
 
 		if(!$device_type)
 			return 0;
@@ -195,6 +196,9 @@
 			$device = strtoupper($device[0]).":";
 
 			$cmd = "pwsh.exe -NoProfile -Command \"Get-CimInstance Win32_LogicalDisk -Filter DriveType=5 | Select-Object Name, VolumeName, VolumeSerialNumber, FileSystem, Size | ConvertTo-Json\"";
+
+			if($debug)
+				echo "> cmd: $cmd\n";
 
 			$str_json = shell_exec($cmd);
 
@@ -230,7 +234,7 @@
 			$cmd = "diskinfo '$device'";
 
 			if($debug)
-				echo "* Executing command: $cmd\n";
+				echo "> $cmd\n";
 
 			$str = shell_exec($cmd);
 			$str = trim($str);

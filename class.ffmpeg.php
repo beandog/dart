@@ -17,7 +17,6 @@
 		public $input_filename = '';
 		public $output_filename = '';
 		public $dvd_track = 0;
-		public $use_exe = false;
 
 		// Chapters
 		public $start_chapter = 0;
@@ -45,10 +44,6 @@
 
 		public function use_pipe($bool = true) {
 			$this->use_pipe = boolval($bool);
-		}
-
-		public function use_exe($bool = true) {
-			$this->use_exe = boolval($bool);
 		}
 
 		public function add_metadata($key, $value) {
@@ -153,10 +148,12 @@
 			global $debug;
 			global $verbose;
 
+			global $device_type;
+
 			$encoder = $this->encoder;
 
 			$binary = $encoder;
-			if($this->use_exe)
+			if($device_type == 'windows_drive')
 				$binary .= '.exe';
 
 			$ffmpeg = false;

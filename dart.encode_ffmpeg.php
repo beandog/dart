@@ -6,11 +6,6 @@ if($disc_type == 'dvd' && $dvd_encoder == 'ffmpeg') {
 
 	$ffmpeg = new FFMpeg();
 
-	if($os == 'wsl' && $device_type == 'wsl')
-		$ffmpeg->use_exe(true);
-	else
-		$ffmpeg->use_exe(false);
-
 	$ffmpeg->input_filename($device);
 	$ffmpeg->input_track($tracks_model->ix);
 
