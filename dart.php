@@ -256,6 +256,11 @@
 				goto drive_ready;
 			}
 
+			if($os == 'mingw' && $drive_status == 0) {
+				$has_media = true;
+				goto drive_ready;
+			}
+
 			if($os == 'bsd' && $drive_status == 2) {
 				$has_media = true;
 				goto drive_ready;

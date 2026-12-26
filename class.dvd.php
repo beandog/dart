@@ -46,6 +46,10 @@
 
 		public function get_dvd_info($device) {
 
+			global $os;
+
+			global $device_type;
+
 			global $debug;
 
 			if($debug)
@@ -54,8 +58,6 @@
 			$dvd_info = array();
 
 			$binary = 'dvd_info';
-
-			$device_type = get_device_type($device);
 
 			if($device_type == 'windows_drive' || $device_type == 'wsl_mount')
 				$binary = 'dvd_info.exe';
@@ -95,7 +97,7 @@
 					$dvd_info['dvd']['title'] = file_get_contents($filename);
 			}
 
-			if($device_type == 'windows_drive' || $device_type == 'wsl_mount') {
+			if($os == 'wsl' && ($device_type == 'windows_drive' || $device_type == 'wsl_mount')) {
 
 				$cmd = "pwsh.exe -NoProfile -Command \"Get-CimInstance Win32_LogicalDisk -Filter DriveType=5 | Select-Object Name, VolumeName, VolumeSerialNumber, FileSystem, Size | ConvertTo-Json\"";
 

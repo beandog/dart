@@ -134,6 +134,11 @@
 					return 0;
 			}
 
+			if($os == 'mingw') {
+				echo "msys2 not supported, assuming it is okay\n";
+					return 0;
+			}
+
 			echo "$status\n";
 
 			return $retval;

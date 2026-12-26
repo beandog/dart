@@ -5,6 +5,9 @@
 		if(str_contains(php_uname('r'), 'WSL2'))
 			return 'wsl';
 
+		if(getenv('MINGW_PREFIX'))
+			return 'mingw';
+
 		if(php_uname('s') == 'FreeBSD')
 			return 'bsd';
 
@@ -18,6 +21,7 @@
 		global $debug;
 
 		if($debug) {
+			echo "> os: $os\n";
 			echo "> get_device_type($device)\n";
 			if(is_link($device))
 				echo "> symlink: yes\n";
@@ -49,6 +53,9 @@
 		if($os == 'wsl' && ($device == 'D:' || $device == 'E:'))
 			$device_type = 'windows_drive';
 
+		if($os == 'mingw')
+			$device_type = 'windows_drive';
+
 		if($debug)
 			echo "> device_type: $device_type\n";
 
@@ -70,7 +77,10 @@
 
 			$device = $device[0];
 
-			$cmd = "disc_type.exe '$device:\\'";
+			if($os == 'mingw')
+				$cmd = "disc_type.exe $device:\\";
+			else
+				$cmd = "disc_type.exe '$device:\\'";
 
 			if($debug)
 				echo "* Executing command: $cmd\n";
