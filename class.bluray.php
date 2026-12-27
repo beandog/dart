@@ -549,31 +549,4 @@
 
 		}
 
-		/** KEYDB.cfg testing **/
-		public function test_keydb($filename) {
-
-			global $debug;
-
-			if(!file_exists($filename))
-				return false;
-
-			$arg_device = escapeshellarg($this->device);
-			$arg_keydb = escapeshellarg($filename);
-
-			$cmd = "bluray_info -m -k $arg_keydb $arg_device 2>&1 | grep -q 'aacs_open() failed'";
-
-			if($debug)
-				echo "* Executing: $cmd\n";
-
-			$output = array();
-
-			exec($cmd, $output, $retval);
-
-			if($retval == 0)
-				return false;
-			else
-				return true;
-
-		}
-
 	}
