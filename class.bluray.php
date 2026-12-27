@@ -97,16 +97,21 @@
 		private function bluray_json() {
 
 			global $debug;
+			global $device;
+			global $device_type;
 
-			$realpath = realpath($this->device);
+			if(is_file($device) || is_dir($device) || is_link($device))
+				$realpath = realpath($device);
+
 
 			$bluray_json = '';
-			$bluray_json_filename = "$realpath/BLURAY_JSON";
 			$bluray_md5 = '';
-			$bluray_md5_filename = "$realpath/BLURAY_MD5SUM";
 
 			// Check if it has the JSON already created
 			if(is_dir($realpath)) {
+
+				$bluray_json_filename = "$realpath/BLURAY_JSON";
+				$bluray_md5_filename = "$realpath/BLURAY_MD5SUM";
 
 				if(file_exists($bluray_json_filename)) {
 					echo "* Using $bluray_json_filename\n";
@@ -125,10 +130,13 @@
 
 			if(!$bluray_md5) {
 
-				$arg_device = escapeshellarg($this->device);
+				$arg_device = escapeshellarg($device);
 
 				// Get bluray_id
 				$cmd = "bluray_id $arg_device";
+
+				if($device_type == 'windows_drive')
+					$cmd = "bluray_id.exe $device";
 
 				if($debug)
 					echo "* Executing: $cmd\n";
