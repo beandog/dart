@@ -178,6 +178,9 @@
 		global $device_type;
 		global $os;
 
+		if($debug)
+			echo "> disc_filesize($device)\n";
+
 		if(!$device_type)
 			return 0;
 
