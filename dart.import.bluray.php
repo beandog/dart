@@ -1,9 +1,18 @@
 <?php
 
+if($disc_type == 'bluray') {
+
 	// BD
 
-	$dvdread_id = $dvd->dvdread_id;
-	$dvd_title = strtoupper($dvd->title);
+	$dvdread_id = $bluray_info['bluray']['dvdread_id'];
+
+	if(!$dvdread_id) {
+		printf("* dvdread id is empty!\n");
+		goto next_disc;
+	}
+
+	$bluray_title = $bluray_info['bluray']['udf volname'];
+	$dvd_title = $bluray_title;
 
 	// Create a new database record for the BD
 	if($new_dvd) {
@@ -15,14 +24,7 @@
 
 		if($debug)
 			echo "* Created new BD id: $dvds_model_id\n";
-	}
 
-	// Load or create the Blurays model
-	$blurays_model = new Blurays_Model;
-	$blurays_model_id = $blurays_model->load_dvd_id($dvds_model_id);
-	if(!$blurays_model_id) {
-		$blurays_model_id = $blurays_model->create_new();
-		$blurays_model->dvd_id = $dvds_model_id;
 	}
 
 	// Hand off control of whether a DVD is missing metadata to the dvds model,
@@ -30,9 +32,6 @@
 	// import process, regardless of what the model says.
 
 	if($new_dvd || ($disc_indexed && ($missing_dvd_metadata || $missing_bluray_metadata))) {
-
-		if($debug && $missing_dvd_metadata)
-			echo "* Missing DVD metadata\n";
 
 		if($debug && $missing_bluray_metadata)
 			echo "* Missing BD metadata\n";
@@ -47,18 +46,24 @@
 			$dvds_model->dvdread_id = $dvdread_id;
 		}
 
-		if($access_device && $dvds_model->title != $dvd_title && $dvd_title) {
-			echo "* Title: $dvd_title\n";
-			$dvds_model->title = $dvd_title;
+		if($access_device && $dvds_model->title != $bluray_title && $bluray_title) {
+			echo "* Title: $bluray_title\n";
+			$dvds_model->title = $bluray_title;
 		}
 
-		if($access_device && $blurays_model->disc_title !== $dvd->disc_name) {
+		if($access_device && $dvds_model->disc_title !== $dvd->disc_name) {
 			echo "* Disc title: ".$dvd->disc_name."\n";
-			$blurays_model->disc_title = $dvd->disc_name;
+			$dvds_model->disc_title = $dvd->disc_name;
 		}
 
-		$dvd_filesize = disc_filesize($device);
-		if($access_device && $dvds_model->filesize != $dvd_filesize) {
+		$aacs_id = $bluray_info['bluray']['disc id'];
+		if($access_device && !$dvds_model->aacs_id && $aacs_id) {
+			echo "* AACS ID: $aacs_id\n";
+			$dvds_model->aacs_id = $aacs_id;
+		}
+
+		if(!$dvds_model->filesize) {
+			$dvd_filesize = disc_filesize($device);
 			echo "* Filesize: $dvd_filesize\n";
 			$dvds_model->filesize = $dvd_filesize;
 		}
@@ -72,5 +77,9 @@
 
 	// Flag it as indexed
 	$disc_indexed = true;
+
+}
+
+	next_disc:
 
 ?>

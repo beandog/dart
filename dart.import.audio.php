@@ -1,5 +1,7 @@
 <?php
 
+if($dvdread_id) {
+
 	/** Audio Tracks **/
 
 	$audio_tracks = $dvd->title_track_audio_tracks;
@@ -75,3 +77,5 @@
 			$tracks_model->audio_ix = 0;
 		}
 	}
+
+}

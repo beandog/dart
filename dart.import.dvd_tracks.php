@@ -1,5 +1,7 @@
 <?php
 
+if($disc_type == 'dvd' && $dvdread_id)
+
 	/** DVD Tracks **/
 
 	$dvd_title_tracks = $dvd->title_tracks;
@@ -123,3 +125,5 @@
 
 	// Close off the newline that the track count was displaying
 	echo "\n";
+
+}

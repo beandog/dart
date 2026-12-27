@@ -8,7 +8,6 @@
 		public $opened;
 
 		// Bluray
-		public $bluray_info;
 		public $dvdread_id;
 		public $disc_id;
 		public $disc_title;
@@ -17,9 +16,6 @@
 		public $title_tracks;
 		public $bd_playlists;
 		public $playlists;
-		public $longest_playlist;
-		public $main_playlist;
-		public $size;
 
 		// Bluray Playlist
 		public $playlist;
@@ -59,18 +55,13 @@
 
 		function __construct($device = '/dev/bluray') {
 
-			$this->device = $device;
+			global $debug;
+			global $os;
+			global $disc_type;
+			global $bluray_info;
 
-			if(!file_exists($this->device)) {
-				$this->opened = false;
-				return null;
-			}
-
-			$dirname = dirname($this->device);
-			if($dirname != "/dev")
-				$this->is_iso = true;
-			else
-				$this->is_iso = false;
+			if($debug)
+				echo "> Bluray->construct($device)\n";
 
 			// Run bluray_info first and return if it passes or not
 			$bool = $this->bluray_json();
@@ -80,12 +71,8 @@
 			else
 				$this->opened = true;
 
-			$this->title = $this->title();
-			$this->longest_playlist = $this->longest_playlist();
-			$this->main_playlist = $this->main_playlist();
-			$this->playlists = $this->playlists();
-			$this->title_tracks = $this->title_tracks();
-			$this->size = $this->size();
+			$this->title = $bluray_info['bluray']['udf volname'];
+			$this->title_tracks = $bluray_info['bluray']['titles'];
 
 			return true;
 
@@ -99,26 +86,22 @@
 			global $debug;
 			global $device;
 			global $device_type;
+			global $bluray_info;
 
-			if(is_file($device) || is_dir($device) || is_link($device))
-				$realpath = realpath($device);
+			if($debug)
+				echo "> bluray->bluray_json()\n";
 
+			$bluray_info = array();
 
 			$bluray_json = '';
 			$bluray_md5 = '';
 
 			// Check if it has the JSON already created
-			if(is_dir($realpath)) {
+			if($device_type == 'directory') {
 
-				$bluray_json_filename = "$realpath/BLURAY_JSON";
+				$realpath = realpath($device);
+
 				$bluray_md5_filename = "$realpath/BLURAY_MD5SUM";
-
-				if(file_exists($bluray_json_filename)) {
-					echo "* Using $bluray_json_filename\n";
-					$bluray_json_str = file_get_contents($bluray_json_filename);
-					$bluray_json_str = trim($bluray_json_str);
-					$bluray_json = json_decode($bluray_json_str, true);
-				}
 
 				if(file_exists($bluray_md5_filename)) {
 					echo "* Using $bluray_md5_filename\n";
@@ -128,15 +111,12 @@
 
 			}
 
-			if(!$bluray_md5) {
+			if(!$bluray_md5 && $device_type == 'directory') {
 
 				$arg_device = escapeshellarg($device);
 
 				// Get bluray_id
 				$cmd = "bluray_id $arg_device";
-
-				if($device_type == 'windows_drive')
-					$cmd = "bluray_id.exe $device";
 
 				if($debug)
 					echo "* Executing: $cmd\n";
@@ -160,10 +140,12 @@
 					return false;
 				}
 
+				$bluray_info['bluray']['dvdread_id'] = $bluray_md5;
+
 			}
 
 			// Create an MD5SUM file for faster lookup
-			if(is_dir($realpath) && !file_exists($bluray_md5_filename)) {
+			if($device_type == 'directory' && !file_exists($bluray_md5_filename)) {
 				echo "* Creating $bluray_md5_filename\n";
 				file_put_contents($bluray_md5_filename, $bluray_md5);
 			}
@@ -173,12 +155,17 @@
 			// Get bluray_json
 			if($bluray_json) {
 
-				$this->bluray_info = $bluray_json;
-				$this->bluray_info['dvdread_id'] = $bluray_md5;
+				$bluray_info = $bluray_json;
+				$bluray_info['bluray']['dvdread_id'] = $bluray_md5;
 
 			} else {
 
-				$cmd = "bluray_info --json $arg_device";
+				$binary = 'bluray_info';
+
+				if($device_type == 'windows_drive')
+					$binary = 'bluray_info.exe';
+
+				$cmd = "$binary --json $device";
 
 				if($debug)
 					echo "* Executing: $cmd\n";
@@ -189,6 +176,9 @@
 
 				exec($cmd, $output, $retval);
 
+				if($debug)
+					echo "> retval: $retval\n";
+
 				if($retval !== 0 || !count($output)) {
 					echo '* bluray_info(): FAILED\n';
 					return false;
@@ -197,31 +187,33 @@
 				$bluray_json_str = implode(' ', $output);
 
 				// Create an assoc. array
-				$bluray_json = json_decode($bluray_json_str, true);
-
-				// Create a JSON file for faster lookup
-				$bluray_json_filename = "$realpath/BLURAY_JSON";
-				if(is_dir($realpath) && !file_exists($bluray_json_filename)) {
-					echo "* Creating $bluray_json_filename\n";
-					$bluray_json_str = json_encode($bluray_json, JSON_PRETTY_PRINT);
-					file_put_contents($bluray_json_filename, $bluray_json_str);
-				}
-
-				$this->bluray_info = $bluray_json;
+				$bluray_info = json_decode($bluray_json_str, true);
 
 			}
 
-			$this->bluray_info['dvdread_id'] = $bluray_md5;
+			$bluray_info['bluray']['dvdread_id'] = $bluray_md5;
 
 			// Legacy metadata
 			// $this->disc_id = strtolower($this->bluray_info['bluray']['disc id']);
-			$this->disc_name = trim($this->bluray_info['bluray']['disc name']);
+			$this->disc_name = trim($bluray_info['bluray']['disc name']);
+
+			foreach($bluray_info['titles'] as $arr) {
+				if($arr['playlist'] == $bluray_info['bluray']['main playlist']) {
+					$bluray_info['bluray']['main title'] = $arr['title'];
+					break;
+				}
+			}
 
 			return true;
 
 		}
 
 		protected function bluray_info_number($arr, $key) {
+
+			global $debug;
+
+			if($debug)
+				echo "> bluray->bluray_info_number($key)\n";
 
 			if(!array_key_exists($key, $arr))
 				return 0;
@@ -235,32 +227,15 @@
 		// Use bluray_info to get dvdread id
 		public function dvdread_id() {
 
-			if(!$this->opened)
-				return null;
+			global $debug;
+			if($debug)
+				echo "> bluray->dvdread_id()\n";
 
-			$dvdread_id = $this->bluray_info['bluray']['dvdread id'];
+			global $bluray_info;
 
-			if(strlen($dvdread_id) != 32)
-				return false;
+			$dvdread_id = $bluray_info['bluray']['dvdread_id'];
 
 			return $dvdread_id;
-
-		}
-
-		/**
-		 * Get the disc title
-		 *
-		 * Blu-ray discs title is optional, but will have a UDF volume name. The
-		 * volume name will only be accessible if the disc is imported directly, though.
-		 */
-		private function title() {
-
-			if(!$this->opened)
-				return null;
-
-			$udf_title = trim($this->bluray_info['bluray']['udf title']);
-
-			return $udf_title;
 
 		}
 
@@ -268,48 +243,24 @@
 		private function title_tracks() {
 
 			global $debug;
+			global $bluray_info;
+
+			if($debug)
+				echo "> bluray->title_tracks()\n";
 
 			// First make sure we can get tracks
-			if(!array_key_exists('playlists', $this->bluray_info)) {
+			if(!array_key_exists('playlists', $bluray_info)) {
 
-				if(debug)
+				if($debug)
 					echo "* Blu-ray has no titles!!! This is bad.\n";
 
 				return 0;
 
 			}
 
-			$title_tracks = count($this->bluray_info['playlists']);
+			$title_tracks = count($bluray_info['playlists']);
 
 			return $title_tracks;
-
-		}
-
-		/**
-		 * Get the longest playlist
-		 */
-		private function longest_playlist() {
-
-			if(!$this->opened)
-				return null;
-
-			$longest_playlist = $this->bluray_info['bluray']['longest playlist'];
-
-			return $longest_playlist;
-
-		}
-
-		/**
-		 * Get the main playlist
-		 */
-		private function main_playlist() {
-
-			if(!$this->opened)
-				return null;
-
-			$main_playlist = $this->bluray_info['bluray']['main playlist'];
-
-			return $main_playlist;
 
 		}
 
@@ -318,10 +269,15 @@
 
 			global $debug;
 
-			$this->bluray_info['playlists'] = array();
+			if($debug)
+				echo "> bluray->playlists()\n";
+
+			global $bluray_info;
+
+			$bluray_info['playlists'] = array();
 
 			// First make sure we can get tracks
-			if(!array_key_exists('titles', $this->bluray_info)) {
+			if(!array_key_exists('titles', $bluray_info)) {
 
 				if($debug)
 					echo "* Blu-ray has no playlists!!! This is bad.\n";
@@ -330,61 +286,19 @@
 
 			}
 
-			foreach($this->bluray_info['titles'] as $arr) {
-				$this->bluray_info['playlists'][$arr['playlist']] = $arr;
+			foreach($bluray_info['titles'] as $arr) {
+				$bluray_info['playlists'][$arr['playlist']] = $arr;
 				$this->bd_playlists[] = $arr['playlist'];
 			}
 
 			// Completely move from titles to playlists
-			unset($this->bluray_info['titles']);
+			unset($bluray_info['titles']);
 
-			ksort($this->bluray_info['playlists'], SORT_NATURAL);
+			ksort($bluray_info['playlists'], SORT_NATURAL);
 
 			sort($this->bd_playlists);
 
-			return $this->bluray_info['playlists'];
-
-		}
-
-		/**
-		 * Get the size of the filesystem on the device
-		 */
-		public function size() {
-
-			global $debug;
-
-			// Running stat on a single image file not supported right now
-			$kb_size = 0;
-
-			$dirname = dirname($this->device);
-			if($dirname == "/dev") {
-
-				$block_device = basename($this->device, "/dev/");
-				$num_sectors = intval(trim(file_get_contents("/sys/block/$block_device/size")));
-				$b_size = $num_sectors * 512;
-				$kb_size = $b_size / 1024;
-
-			} elseif(is_dir($this->device)) {
-
-				$arg_device = escapeshellarg($this->device);
-
-				$cmd = "du -s $arg_device";
-
-				if($debug)
-					echo "* Executing: $cmd\n";
-
-				$output = array();
-
-				exec($cmd, $output, $retval);
-
-				if($retval == 0)
-					$kb_size = intval(current(preg_split("/\s/", current($output))));
-
-			}
-
-			$mb_size = intval($kb_size / 1024);
-
-			return $mb_size;
+			return $bluray_info['playlists'];
 
 		}
 
@@ -392,10 +306,16 @@
 
 		public function load_playlist($playlist) {
 
+			global $debug;
+			global $bluray_info;
+
+			if($debug)
+				echo "> bluray->load_playlist()\n";
+
 			$playlist = abs(intval($playlist));
 
 			$this->playlist = $playlist;
-			$this->playlist_info = $this->bluray_info['playlists'][$playlist];
+			$this->playlist_info = $bluray_info['playlists'][$playlist];
 
 			$this->playlist_length = $this->playlist_length();
 			$this->playlist_msecs = $this->playlist_msecs();

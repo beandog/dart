@@ -1,5 +1,7 @@
 <?php
 
+if($disc_type == 'bluray' && $bluray_info['bluray']['dvdread_id']) {
+
 	/** Blu-ray Playlists **/
 
 	$bd_playlists = $dvd->bd_playlists;
@@ -126,3 +128,4 @@
 	// Close off the newline that the track count was displaying
 	echo "\n";
 
+}

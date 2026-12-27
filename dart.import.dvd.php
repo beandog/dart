@@ -1,8 +1,16 @@
 <?php
 
+if($disc_type == 'dvd') {
+
 	// DVD
 
 	$dvdread_id = $dvd->dvdread_id;
+
+	if($dvdread_id) {
+		echo "!!! No dvdread_id found! SKIPPING\n";
+		goto next_disc;
+	}
+
 	$dvd_title = $dvd->title;
 
 	// Create a new database record for the DVD
@@ -57,5 +65,9 @@
 
 	// Flag it as indexed
 	$disc_indexed = true;
+
+	next_disc:
+
+}
 
 ?>

@@ -1,5 +1,7 @@
 <?php
 
+if($dvdread_id) {
+
 	/** Chapters **/
 
 	for($chapter = 1; $chapter < $dvd->title_track_chapters + 1; $chapter++) {
@@ -60,3 +62,4 @@
 
 	}
 
+}

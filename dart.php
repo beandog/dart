@@ -36,7 +36,6 @@
 
 	require_once 'models/dbtable.php';
 	require_once 'models/dvds.php';
-	require_once 'models/blurays.php';
 	require_once 'models/episodes.php';
 	require_once 'models/series_dvds.php';
 	require_once 'models/series.php';
@@ -209,6 +208,9 @@
 		// Does the device tray have media
 		$has_media = false;
 
+		// Reset bluray metadata array
+		$bluray_info = array();
+
 		// Legacy helper booleans
 		if($device_type == 'device' || $device_type == 'windows_drive')
 			$device_is_hardware = true;
@@ -365,7 +367,7 @@
 			}
 
 			// Found a new disc if it's not in the database!
-			if(!$dvds_model_id) {
+			if(!$dvds_model_id && $dvdread_id) {
 				$disc_indexed = false;
 				echo "* $disc_name not found, ready to import!\n";
 			}
