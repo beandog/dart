@@ -20,6 +20,9 @@
 		global $os;
 		global $debug;
 
+		if(!$os)
+			$os = os();
+
 		if($debug) {
 			echo "> os: $os\n";
 			echo "> get_device_type($device)\n";
@@ -70,7 +73,11 @@
 		global $os;
 		global $device_type;
 
-		// $device_type = get_device_type($device);
+		if(!$os)
+			$os = os();
+
+		if(!$device_type)
+			$device_type = get_device_type($device);
 
 		if($device_type == 'windows_drive') {
 
@@ -177,6 +184,12 @@
 		global $debug;
 		global $device_type;
 		global $os;
+
+		if(!$os)
+			$os = os();
+
+		if(!$device_type)
+			$device_type = get_device_type($device);
 
 		if($debug)
 			echo "> disc_filesize($device)\n";
